@@ -61,7 +61,7 @@ The star performer is United's highest-rated outfielder by FotMob match rating (
 
 ## Instagram carousels
 
-`python scripts/make_carousel.py <post>.html` turns a post into 1080x1350 slides in `carousel/<post>/`, plus `caption.txt` to paste in. Everything comes from the post itself: the question, the short answer, the big numbers, one slide per section (the chart if it has one), then "Full post: link in bio". Needs playwright, same as make_social_cards.py. The `carousel/` folder is gitignored, so slides never end up on the site.
+`python scripts/make_carousel.py <post>.html` turns a post into 1080x1350 slides in `carousel/<post>/`, plus `caption.txt` to paste in. Everything comes from the post itself, in the order that works best on Instagram: the question as the hook, the big numbers (or first chart) on slide 2, a chart on slide 3, the rest of the sections, the answer near the end, then "Full post: link in bio" with a follow line. It aims for 8 to 10 slides, never pads, and says so if a post comes up short. Needs playwright, same as make_social_cards.py. The `carousel/` folder is gitignored, so slides never end up on the site.
 
 ## House rules
 
