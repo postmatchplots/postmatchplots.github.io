@@ -48,13 +48,17 @@ EXTRACT = r"""() => {
   for (const el of article.children) {
     if (el.matches('.sec')) {
       const h = el.querySelector('h2'); if (!h) continue;          // skips "How this was made" etc. (h3)
-      const fig = el.querySelector('[role=img]');                  // a chart inside the section itself
-      const paras = [...el.querySelectorAll('p')].filter(p => !p.closest('.card') && !p.matches('.cap, .small'));
+      // a chart inside the section itself: anything with role=img, or a chart container the page draws into
+      const fig = el.querySelector('[role=img], .rows[id], .fig, svg[id]');
+      // screenshot its card, or the block it sits in when that block has the chart's own small heading
+      const box = !fig ? null : (fig.closest('.card') ||
+        (fig.parentElement !== el && fig.parentElement.querySelector(':scope > h3') ? fig.parentElement : fig));
+      const paras = [...el.querySelectorAll('p')].filter(p => !(box && box.contains(p)) && !p.closest('.card') && !p.matches('.cap, .small'));
       const lead = p => p.firstElementChild && p.firstElementChild.tagName === 'STRONG'
                         && t(p).startsWith(t(p.firstElementChild));
       cur = {title: t(h), paras: paras.map(t), chart: null, cap: '',
              list: paras.length > 1 && paras.every(lead) ? paras.map(p => t(p.firstElementChild)) : null};
-      if (fig) { cur.chart = mark(fig.closest('.card') || fig); cur.cap = capText(el.querySelector('.cap')); }
+      if (box) { cur.chart = mark(box); cur.cap = capText(el.querySelector('.cap')); }
       out.sections.push(cur);
     } else if (el.matches('.chart') && cur && !cur.chart) {
       cur.chart = mark(el); cur.cap = capText(el.querySelector('.cap'));
@@ -175,7 +179,7 @@ async def run(fname):
         b = await p.chromium.launch()
         pg = await b.new_page(viewport={"width": 560, "height": 1400}, device_scale_factor=3)
         await pg.goto(f"file://{R}/{fname}"); await pg.wait_for_timeout(1200)
-        await pg.add_style_tag(content=".grow{animation:none!important}.chart .cap{display:none}")
+        await pg.add_style_tag(content=".grow{animation:none!important}.cap{display:none}")
         post = await pg.evaluate(EXTRACT)
         charts = {}
         for s in post["sections"]:
