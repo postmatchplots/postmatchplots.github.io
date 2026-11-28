@@ -33,6 +33,7 @@ EXTRACT = r"""() => {
   const out = {question: t(document.querySelector('h1')),
                kicker: t(document.querySelector('.pitchband .small')).split(' / ')[0],
                stand: t(document.querySelector('.stand')),
+               summary: (document.querySelector('meta[name="pmp:summary"]') || {}).content || '',
                figs: [...document.querySelectorAll('.figs .fg')].map(f => ({num: t(f.querySelector('.num')),
                        lab: t(f.querySelector('.lab')), red: f.querySelector('.num.red') !== null})),
                sections: []};
@@ -101,10 +102,11 @@ def build(post, charts):
       <div style="margin-top:auto"><div class="kick" style="margin-bottom:22px">{e(post["kicker"])}</div>
       <div class="big" style="font-size:{fit(q,[(40,128),(70,108),(999,92)])}px">{e(q)}</div></div>
       <div class="foot" style="margin-top:56px"><span>Swipe for the answer</span><span style="color:var(--ink);font-size:44px;line-height:.6">&rarr;</span></div></div>""", pitch))
-    st = post["stand"]
+    # the short answer is the post's one-line verdict (pmp:summary), big; falls back to the stand-first's first sentence
+    st = post.get("summary") or post["stand"].split(". ")[0].rstrip(".") + "."
     short = ("answer", f"""<div class="s">{top()}
-      <div style="margin:auto 0"><div class="lbl" style="margin-bottom:28px">The short answer</div>
-      <div class="txt" style="font-size:{fit(st,[(160,56),(260,48),(999,42)])}px;color:var(--ink)">{e(st)}</div></div>{{foot}}</div>""")
+      <div style="margin:auto 0"><div class="lbl" style="margin-bottom:32px">The short answer</div>
+      <div class="big" style="font-size:{fit(st,[(40,120),(70,100),(999,84)])}px">{e(st)}</div></div>{{foot}}</div>""")
     numbers = None
     if post["figs"]:
         cells = "".join(f"""<div style="background:var(--bg);padding:34px 32px">
