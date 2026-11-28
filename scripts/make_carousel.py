@@ -32,20 +32,26 @@ EXTRACT = r"""() => {
                sections: []};
   const article = document.querySelector('article .wrap');
   let cur = null, n = 0;
+  const capText = cap => {                         // drop links and hover/tap hints: they mean nothing on a slide
+    if (!cap) return '';
+    const c = cap.cloneNode(true); c.querySelectorAll('a').forEach(a => a.remove());
+    return (t(c).match(/[^.!?]+[.!?]*/g) || []).map(x => x.trim())
+      .filter(x => x.replace(/[.!?\s]/g,'') && !/\b(hover|tap|click)\b/i.test(x)).join(' ');
+  };
+  const mark = el => { el.id = el.id || ('pmpchart' + (n++)); return el.id; };
   for (const el of article.children) {
     if (el.matches('.sec')) {
-      const h = el.querySelector('h2'); if (!h) continue;          // skips "How this was made" (h3)
-      cur = {title: t(h), paras: [...el.querySelectorAll('p')].map(t), chart: null, cap: ''};
+      const h = el.querySelector('h2'); if (!h) continue;          // skips "How this was made" etc. (h3)
+      const fig = el.querySelector('[role=img]');                  // a chart inside the section itself
+      const paras = [...el.querySelectorAll('p')].filter(p => !p.closest('.card') && !p.matches('.cap, .small'));
+      const lead = p => p.firstElementChild && p.firstElementChild.tagName === 'STRONG'
+                        && t(p).startsWith(t(p.firstElementChild));
+      cur = {title: t(h), paras: paras.map(t), chart: null, cap: '',
+             list: paras.length > 1 && paras.every(lead) ? paras.map(p => t(p.firstElementChild)) : null};
+      if (fig) { cur.chart = mark(fig.closest('.card') || fig); cur.cap = capText(el.querySelector('.cap')); }
       out.sections.push(cur);
-    } else if (el.matches('.chart') && cur) {
-      el.id = el.id || ('pmpchart' + (n++));
-      cur.chart = el.id;
-      const cap = el.querySelector('.cap');
-      if (cap) {                                   // drop links and hover/tap hints: they mean nothing on a slide
-        const c = cap.cloneNode(true); c.querySelectorAll('a').forEach(a => a.remove());
-        cur.cap = (t(c).match(/[^.!?]+[.!?]*/g) || []).map(x => x.trim())
-                  .filter(x => x.replace(/[.!?\s]/g,'') && !/\b(hover|tap|click)\b/i.test(x)).join(' ');
-      }
+    } else if (el.matches('.chart') && cur && !cur.chart) {
+      cur.chart = mark(el); cur.cap = capText(el.querySelector('.cap'));
     }
   }
   return out;
@@ -109,6 +115,11 @@ def build(post, charts, n):
               <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:var(--bg)">
                 <img src="file://{charts[s['chart']]}" style="max-width:100%;max-height:100%;object-fit:contain"></div>
               <div class="cap2" style="margin-top:24px">{e(s["cap"])}</div>{{foot}}</div>'''))
+        elif s.get("list"):
+            items = "".join(f'<li style="margin-bottom:30px;padding-left:44px;position:relative"><span style="position:absolute;left:0;top:0;color:var(--red);font-family:\'Barlow Condensed\';font-weight:700">{k}</span>{e(x)}</li>' for k, x in enumerate(s["list"], 1))
+            slides.append((f"list{i}", f'''<div class="s">{top()}
+              <div style="margin:auto 0"><div class="big" style="font-size:76px;margin-bottom:44px">{e(s["title"])}</div>
+              <ol class="txt" style="list-style:none;margin:0;padding:0;font-size:48px;color:var(--ink)">{items}</ol></div>{{foot}}</div>'''))
         else:
             body = " ".join(s["paras"])
             slides.append((f"text{i}", f'''<div class="s">{top()}
