@@ -13,7 +13,8 @@ words.json   the words for the post, e.g.
       "stand": "...",                                  # the answer, up front, under the title
       "race": ["paragraph", "..."],                    # words above the xG race
       "shots": ["paragraph", "..."],                   # words above the shot map
-      "star": ["paragraph", "..."],                    # words above the star performer chart
+      "star": ["paragraph", "..."],                    # words above the player chart
+      "star_title": "...",                             # optional, replaces the automatic player heading
       "answer": "...",                                 # 'The answer' paragraph
       "published": "2026-12-07",                       # optional, defaults to today
       "opp_short": "Forest"                            # optional, shorter opponent name (keeps chart labels tidy)
@@ -136,17 +137,32 @@ def build(match, words):
             tip = f"{x['lab']}: {vf} against {ref} of {af}" + ("" if x["isRate"] or mins >= 89 else f" for {mins} minutes")
             rows.append({"lab": x["lab"], "v": x["raw"], "avg": round(avg, 3), "vf": vf, "af": af, "tip": tip, "cat": x["cat"]})
         above = sum(1 for r in rows if r["v"] >= r["avg"])
-        print(f"Star performer: {star['n']} ({star['grp']}, {mins} mins, rating {star['rating']}), above {ref} on {above} of {len(rows)}")
+        pick = star.get("pick", "star")
+        swing = star.get("swing")
+        if pick == "swing":
+            heading = ("Off his usual game: " if (swing or 0) < 0 else "Better than his usual: ") + star["n"]
+            why = "Picked because, of the United players who played an hour, his numbers were furthest from his own average. "
+        elif pick == "chosen":
+            heading = "Player in focus: " + star["n"]
+            why = ""
+        else:
+            heading = "Star performer: " + star["n"]
+            why = "United's highest-rated outfielder on FotMob (60+ minutes). "
+        print(f"Player chart ({pick}, result {match.get('result', '?')}): {star['n']} ({star['grp']}, {mins} mins, rating {star['rating']}), above {ref} on {above} of {len(rows)}"
+              + (f", swing {swing:+.2f}" if swing is not None else ""))
+        for cnd in sorted(star.get("candidates", []), key=lambda y: -abs(y["swing"] or 0)):
+            sw = f"{cnd['swing']:+.2f}" if cnd["swing"] is not None else f"n/a ({cnd['seasonMins']} league mins)"
+            print(f"  {cnd['n']}: swing {sw}, {cnd['mins']} mins, rating {cnd['rating']}")
         if not own:
             print(f"  NOTE: only {star.get('seasonMins', 0)} league minutes, so compared with the position average instead")
         scale_note = "" if mins >= 89 else f" He played {mins} minutes, so the average is scaled to {mins} minutes."
         if own:
-            cap = f"His numbers from this match, then his own Premier League average per 90 minutes this season ({star['seasonMins']} minutes, this game included).{scale_note}"
+            cap = why + f"His numbers from this match, then his own Premier League average per 90 minutes this season ({star['seasonMins']} minutes, this game included).{scale_note}"
         else:
-            cap = f"His numbers from this match, then the average per 90 minutes for the {star['pool']} PL {grp} with 450+ minutes. He's played too little this season for his own average to mean much.{scale_note}"
+            cap = why + f"His numbers from this match, then the average per 90 minutes for the {star['pool']} PL {grp} with 450+ minutes. He's played too little this season for his own average to mean much.{scale_note}"
         star_html = f"""
 <div class="sec read">
-  <h2>{e(words.get('star_title') or 'Star performer: ' + star['n'])}</h2>
+  <h2>{e(words.get('star_title') or heading)}</h2>
 {paras(words.get('star', []))}
 </div>
 <div class="chart">

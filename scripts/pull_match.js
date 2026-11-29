@@ -12,11 +12,15 @@ const evs = c.matchFacts.events.events;
 const top = {};
 for (const s of (c.stats?.Periods?.All?.stats?.find(x => x.key === 'top_stats' || x.title === 'Top stats')?.stats || []))
   if (Array.isArray(s.stats)) top[s.key || s.title] = uh ? s.stats : [s.stats[1], s.stats[0]];
-// ---- Star performer: United's best-rated outfielder (60+ minutes), unless STAR names someone.
-// His numbers from the match, beside his own season average per 90 (and, as a fallback for players
+// ---- The player chart. Who gets it depends on the result:
+//   win or draw: the star performer, United's best-rated outfielder (60+ minutes)
+//   loss: the player whose numbers strayed furthest from his own season average, either way (60+ minutes, 270+ league minutes)
+// STAR names a player yourself; PICK forces 'star' or 'swing' whatever the result.
+// His numbers from the match sit beside his own season average per 90 (and, as a fallback for players
 // with few minutes, the average per 90 of PL players in his position group with 450+ minutes).
 // A player missing from a list has a genuine zero, except for rates and tracking data.
 const STAR = '';  // e.g. 'Kobbie Mainoo' to choose the player yourself
+const PICK = '';  // 'star' or 'swing' to override the result-based choice
 const SEASON = 36781;
 const groupOf = c => c === 11 ? 'GK' : c >= 33 && c <= 37 ? 'CB' : [32, 38, 51, 59, 62, 68, 71, 79].includes(c) ? 'FB'
   : (c >= 63 && c <= 67) || (c >= 72 && c <= 78) ? 'CM' : (c >= 82 && c <= 88) || c === 103 || c === 107 ? 'AM/W' : c >= 100 ? 'ST' : null;
@@ -49,23 +53,36 @@ const TEMPLATE = {
 };
 const flat = p => { const o = {}; for (const g of p.stats || []) for (const [k, v] of Object.entries(g.stats || {})) { if (v?.stat?.value != null && o[k] == null) { o[k] = v.stat.value; if (v.stat.total != null) o[k + '#total'] = v.stat.total; } } return o; };
 const mine = Object.values(c.playerStats || {}).filter(p => p.teamId === UTD && !p.isGoalkeeper).map(p => ({p, s: flat(p)}));
-const pick = STAR ? mine.find(x => x.p.name === STAR) : mine.filter(x => (x.s['Minutes played'] || 0) >= 60).sort((a, b) => (b.s['FotMob rating'] || 0) - (a.s['FotMob rating'] || 0))[0];
-let star = null;
-if (pick) {
-  const grp = groupOf(pick.p.positionId) || groupOf(pick.p.usualPosition?.[0] ?? pick.p.usualPosition);
+const boards = {};
+const board = async s => boards[s] ??= (await fetch(`https://data.fotmob.com/stats/47/season/${SEASON}/${s}.json`).then(r => r.json())).TopLists[0].StatList;
+const minsList = await board('mins_played');
+// How far one player's match was from his own season average: the mean gap per row, each row capped at +/-100%.
+// Goals are left out (one goal or none swings it too far), and low-count rows count for less
+// (an average under 1 a game for counts, under 0.3 for xG and xA), so 0 dribbles against 0.3 can't decide it.
+const swingOf = (slices, mins) => {
+  let sum = 0, wsum = 0;
+  for (const x of slices) {
+    if (x.k === 'goals' || x.own90 == null) continue;
+    const avg = x.isRate || mins >= 89 ? x.own90 : x.own90 * mins / 90;
+    if (!(avg > 0)) continue;
+    const w = x.isRate ? 1 : Math.min(1, avg / (x.k === 'xg' || x.k === 'xa' ? 0.3 : 1));
+    sum += w * Math.max(-1, Math.min(1, (x.raw - avg) / avg)); wsum += w;
+  }
+  return wsum ? sum / wsum : null;
+};
+const profile = async x => {
+  const grp = groupOf(x.p.positionId) || groupOf(x.p.usualPosition?.[0] ?? x.p.usualPosition);
   const keys = TEMPLATE[grp] || TEMPLATE['CM'];
-  const board = async s => (await fetch(`https://data.fotmob.com/stats/47/season/${SEASON}/${s}.json`).then(r => r.json())).TopLists[0].StatList;
-  const minsList = await board('mins_played');
-  const pool = minsList.filter(x => x.MinutesPlayed >= 450 && groupOf(x.Positions?.[0]) === grp).map(x => x.ParticiantId);
-  const pid = Number(pick.p.id), seasonMins = minsList.find(x => x.ParticiantId === pid)?.MinutesPlayed || 0;
-  const mins = pick.s['Minutes played'];
+  const pool = minsList.filter(y => y.MinutesPlayed >= 450 && groupOf(y.Positions?.[0]) === grp).map(y => y.ParticiantId);
+  const pid = Number(x.p.id), seasonMins = minsList.find(y => y.ParticiantId === pid)?.MinutesPlayed || 0;
+  const mins = x.s['Minutes played'];
   const slices = [];
   for (const k of keys) {
     const [lab, stat, read, cat, isRate] = SL[k];
     const [name, sub] = stat.split('#');
     const list = await board(name);
-    const by = Object.fromEntries(list.map(x => [x.ParticiantId, sub ? x.SubStatValue : x.StatValue]));
-    const raw = read(pick.s) ?? 0;
+    const by = Object.fromEntries(list.map(y => [y.ParticiantId, sub ? y.SubStatValue : y.StatValue]));
+    const raw = read(x.s) ?? 0;
     const val = isRate ? raw : raw * 90 / mins;
     // Missing from a list: a genuine zero for counts, but not for rates or tracking data (not every player is tracked)
     const others = pool.map(id => by[id] ?? (isRate || name.startsWith('phys_') ? null : 0)).filter(v => v != null);
@@ -73,11 +90,31 @@ if (pick) {
     const own = by[pid] ?? (isRate || name.startsWith('phys_') || !seasonMins ? null : 0);
     slices.push({k, lab, cat, raw: +(+raw).toFixed(2), p90: +val.toFixed(2), own90: own == null ? null : +(+own).toFixed(3), avg90: avg == null ? null : +avg.toFixed(3), isRate: !!isRate});
   }
-  star = {n: pick.p.name, grp, mins, seasonMins, rating: pick.s['FotMob rating'], pool: pool.length, slices};
+  const swing = seasonMins >= 270 ? swingOf(slices, mins) : null;
+  return {n: x.p.name, grp, mins, seasonMins, rating: x.s['FotMob rating'], pool: pool.length, slices, swing: swing == null ? null : +swing.toFixed(3)};
+};
+const gfor = evs.filter(e => e.type === 'Goal' && e.isHome === uh).length, gagainst = evs.filter(e => e.type === 'Goal' && e.isHome !== uh).length;
+const result = gfor > gagainst ? 'W' : gfor < gagainst ? 'L' : 'D';
+const mode = STAR ? 'chosen' : PICK || (result === 'L' ? 'swing' : 'star');
+const regulars = mine.filter(x => (x.s['Minutes played'] || 0) >= 60);
+let star = null, candidates = [];
+if (mode === 'chosen') {
+  const x = mine.find(y => y.p.name === STAR);
+  if (x) star = {...await profile(x), pick: 'chosen'};
+} else if (mode === 'swing') {
+  for (const x of regulars) candidates.push(await profile(x));
+  const ok = candidates.filter(y => y.swing != null).sort((a, b) => Math.abs(b.swing) - Math.abs(a.swing));
+  if (ok.length) star = {...ok[0], pick: 'swing'};
 }
+if (!star) {  // a win or draw, or nobody with enough league minutes for a swing
+  const x = regulars.sort((a, b) => (b.s['FotMob rating'] || 0) - (a.s['FotMob rating'] || 0))[0];
+  if (x) star = {...await profile(x), pick: 'star'};
+}
+if (star) star.candidates = candidates.map(y => ({n: y.n, mins: y.mins, seasonMins: y.seasonMins, rating: y.rating, swing: y.swing}));
 
 JSON.stringify({
   star,
+  result,
   url: URL,
   date: g.matchTimeUTCDate.slice(0, 10),
   round: g.matchRound,

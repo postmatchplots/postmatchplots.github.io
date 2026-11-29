@@ -49,7 +49,7 @@ A static site on GitHub Pages: plain HTML, CSS, a small charts script and self-h
 
 ## Match in one chart (every Monday)
 
-An xG race, a shot map and a star performer for United's latest league game, built from a template.
+An xG race, a shot map and a player chart for United's latest league game, built from a template.
 
 1. Open the match on fotmob.com and copy its address.
 2. Paste the address into `URL` at the top of `scripts/pull_match.js`, run the script in the browser console on any fotmob.com page, and save what it returns as a `.json` file **outside this repo** (raw data never goes on the site).
@@ -57,7 +57,11 @@ An xG race, a shot map and a star performer for United's latest league game, bui
 4. Run `python scripts/build_match_post.py match.json words.json`. It writes the page, adds and makes the share image, and prints checks (score, xG and shot counts against FotMob's own numbers). Fix anything it flags.
 5. Open the page to check it, then push. The posts group on the homepage as "Match in one chart", newest first.
 
-The star performer is United's highest-rated outfielder by FotMob match rating (60+ minutes). To choose someone else, set `STAR` in `pull_match.js` to their name. His numbers from the match sit beside his own Premier League average per 90 this season, scaled to his minutes if he came off early. If he's played under 270 league minutes, the average for PL players in his position (450+ minutes) is used instead and the caption says so.
+The player chart depends on the result. After a win or draw it's the star performer: United's highest-rated outfielder by FotMob match rating (60+ minutes). After a defeat, "best player in a beaten side" says little, so it's the player whose numbers strayed furthest from his own average, either way (60+ minutes and 270+ league minutes). The heading says which: "Star performer", "Off his usual game" or "Better than his usual". The build script prints every candidate's swing so you can sanity-check the pick.
+
+How the swing works: for each row, the gap between his match number and his own average (scaled to his minutes), capped at plus or minus 100%, then averaged. Goals are left out, and rows where he averages under 1 a game (under 0.3 for xG and xA) count for less, so 0 dribbles against 0.3 can't decide it.
+
+To choose someone yourself, set `STAR` in `pull_match.js` to their name (heading "Player in focus"), or set `PICK` to `'star'` or `'swing'` to override the result. A `star_title` in the words file replaces the heading. His numbers sit beside his own Premier League average per 90 this season, scaled to his minutes if he came off early. If he's played under 270 league minutes, the average for PL players in his position (450+ minutes) is used instead and the caption says so.
 
 ## Instagram carousels
 
