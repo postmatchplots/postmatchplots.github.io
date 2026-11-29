@@ -57,9 +57,19 @@ window.PMP = (() => {
       o += `<text class="tick" x="14" y="${(m.t + H - m.b) / 2}" text-anchor="middle" transform="rotate(-90 14 ${(m.t + H - m.b) / 2})">${esc(d.yl)}</text>`;
       const pts = d.pts.slice().sort((a, b) => a.u - b.u);
       pts.forEach(p => { o += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.u ? 8 : 5.5}" fill="${p.u ? RED : GREY}" stroke="#0b0f0d" stroke-width="2"><title>${esc(p.n)}: ${esc(p.tip || '')}</title></circle>`; });
+      const placed = [];   // boxes of 'below' labels, so they can step down instead of overlapping
       pts.filter(p => p.u || (d.label || []).includes(p.n)).forEach(p => {
-        const left = X(p.x) > W - 130, up = (d.above || []).includes(p.n);   // d.above: names to label above their dot
-        const lx = up ? X(p.x) + (left ? 6 : -6) : X(p.x) + (left ? -12 : 12), ly = up ? Y(p.y) - 12 : Y(p.y) + 5;
+        let left = X(p.x) > W - 130;
+        const up = (d.above || []).includes(p.n);    // d.above: names to label above their dot
+        const down = (d.below || []).includes(p.n);  // d.below: names to label below their dot (right of it if it fits)
+        const tw = p.n.length * 7.2;
+        if (down) left = X(p.x) - 6 + tw > W - m.r;
+        let lx = up || down ? X(p.x) + (left ? 6 : -6) : X(p.x) + (left ? -12 : 12), ly = up ? Y(p.y) - 12 : down ? Y(p.y) + 22 : Y(p.y) + 5;
+        if (down) {
+          const x0b = left ? lx - tw : lx, x1b = left ? lx : lx + tw;
+          while (placed.some(b => x0b < b[1] && x1b > b[0] && Math.abs(ly - b[2]) < 15)) ly += 16;
+          placed.push([x0b, x1b, ly]);
+        }
         o += `<text x="${lx}" y="${ly}" text-anchor="${left ? 'end' : 'start'}" style="${p.u ? 'font-weight:600' : 'fill:#c9d1cc'}">${esc(p.n)}</text>`;
       });
       return o;
