@@ -25,7 +25,7 @@ from playwright.async_api import async_playwright
 
 R = pathlib.Path(__file__).resolve().parent.parent
 W, H = 1080, 1350
-TAGS = "#ManUtd #MUFC #PremierLeague #FootballData #DataViz"
+TAGS = "#manutd #mufc #premierleague #footballdata #dataviz"   # always lower case (Georgia, 29 Nov 2026)
 
 # Pulls the pieces out of a post page, in reading order.
 EXTRACT = r"""() => {
@@ -206,7 +206,7 @@ async def run(fname):
             await slide.screenshot(path=str(dest / f"{name}.png"))
         await b.close()
     url = f"https://postmatchplots.github.io/{fname}"
-    tags = " ".join(TAGS.split()[:5])                      # Instagram allows 5 hashtags
+    tags = " ".join(TAGS.lower().split()[:5])              # Instagram allows 5 hashtags; lower case always
     (dest / "caption.txt").write_text(f"{post['question']}\n\n{post['stand']}\n\nAgree, or have I got this wrong? Tell me in the comments.\n\nFull post with every chart: link in bio.\n\nData: FotMob / Opta\n\n{tags}\n")
     print(f"{fname}: {len(list(dest.glob('*.png')))} slides in carousel/{slug}/  (post: {url})" + (f"\n  note: {note}" if note else ""))
 
