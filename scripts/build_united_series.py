@@ -333,7 +333,7 @@ posts["bruno-fernandes-decline.html"] = page(
 
 <div class="sec read">
   <h2>The answer</h2>
-  <p>He's a less creative, less active player than a year ago, and more of a shooter. Whether that's a change of role, with Cunha and Mbeumo taking more of the creative load, or simply that he's 32, is something the data can't tell you. Ten games is a short run, so this is one to check again at Christmas.</p>
+  <p>He's a less creative, less active player than a year ago, and more of a shooter. Whether that's a change of role, with Cunha and Mbeumo taking more of the creative load, or simply that he's 32, is something the data can't tell you. Eleven games is a short run, so this is one to check again at Christmas.</p>
 </div>
 ''' + METHOD.format(extra=", and 2025/26 for comparison", detail="Per-90 figures come from FotMob's league leaderboards for both seasons; long shots from match shot maps. Percentiles compare him with PL attacking midfielders and wingers with 450+ minutes that season."),
     '''PMP.dumbbell(document.getElementById('bruno'), {
