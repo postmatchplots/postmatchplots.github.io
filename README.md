@@ -63,6 +63,10 @@ The star performer is United's highest-rated outfielder by FotMob match rating (
 
 `python scripts/make_carousel.py <post>.html` turns a post into 1080x1350 slides in `carousel/<post>/`, plus `caption.txt` to paste in. Everything comes from the post itself, in the order that works best on Instagram: the question as the hook, the big numbers (or first chart) on slide 2, a chart on slide 3, the rest of the sections, the answer near the end, then "Full post: link in bio" with a follow line. It aims for 8 to 10 slides, never pads, and says so if a post comes up short. Needs playwright, same as make_social_cards.py. The `carousel/` folder is gitignored, so slides never end up on the site.
 
+## Instagram reels
+
+`python scripts/make_reel.py <post>.html --chart <id>` turns one chart into a 14-second 1080x1920 Reel in `reel/<post>-<id>/`: `reel.mp4`, `cover.png` (use it as the Reel cover) and `caption.txt`. The question shows first over empty axes, then the chart builds itself: scatter dots drop in left to right, pause on "Where's <player>?", and the red dot lands last; bar charts grow row by row. It ends on the section heading as the payoff, then "Full post: link in bio". Optional `--hook`, `--payoff` and `--sub` override the text. Rendered frame by frame from the real page, so it always matches the site. Needs playwright and ffmpeg. `reel/` is gitignored. Add music in Instagram itself.
+
 ## House rules
 
 - Everything here, history included, is public. Deleting a file later doesn't remove it from history.
