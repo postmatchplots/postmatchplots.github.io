@@ -44,6 +44,7 @@ STAGE_CSS = """
 #reel .box .rows{font-size:17px}
 #reel .box .fig{min-height:0;height:100%}
 #reel .box .rows{padding:0 6px}
+#reel .rk{position:absolute;left:24px;right:64px;top:204px;margin:0;font-size:13px;gap:12px}
 #reel .credit{position:absolute;left:24px;top:708px;font-size:12px;color:var(--mute)}
 #reel .say{position:absolute;left:24px;right:64px;top:730px;opacity:0}
 #reel .say .p{font-family:'Barlow Condensed';font-weight:700;font-size:36px;line-height:1.02;color:var(--ink);text-wrap:balance}
@@ -79,7 +80,17 @@ SETUP = r"""async ([cid, hook, payoff, sub, logo, CSS]) => {
     <div class="end"><div class="p">Full post:<br>link in bio</div>
       <div class="s">Follow @postmatchplots for a new chart every Monday and Thursday</div></div>`;
   document.body.appendChild(stage);
+  // dumbbells: the chart's own key goes just under the hook, so viewers know which dot is which season
+  const key = !chart.querySelector('.row.db') ? null : blk.querySelector('.key') || (blk.previousElementSibling && blk.previousElementSibling.matches('.key') ? blk.previousElementSibling : null);
+  if (key) { const k = key.cloneNode(true); k.removeAttribute('style'); k.className = 'key rk'; stage.appendChild(k); }
   stage.querySelector('.box').appendChild(chart);
+  const rk = stage.querySelector('.rk'), hk = stage.querySelector('.hook');
+  if (rk) {   // tuck the key under the hook, and nudge the chart down if it needs the room
+    const bx = stage.querySelector('.box');
+    rk.style.top = (hk.getBoundingClientRect().bottom + 6) + 'px';
+    const over = rk.getBoundingClientRect().bottom + 8 - bx.getBoundingClientRect().top;
+    if (over > 0) { bx.style.top = (bx.offsetTop + over) + 'px'; bx.style.height = (bx.clientHeight - over) + 'px'; }
+  }
   await new Promise(r => setTimeout(r, 700));             // charts.js redraws on resize; let it settle
   window.scrollTo(0, 0);
 
@@ -133,6 +144,9 @@ SETUP = r"""async ([cid, hook, payoff, sub, logo, CSS]) => {
     const rows = [...chart.querySelectorAll('.row')].filter(r => !r.matches('.axis'));
     const bars = rows.map(r => [...r.querySelectorAll('.bar, .seg')].map(b => ({b, w: b.style.width})));
     const vals = rows.map(r => r.querySelector('.v'));
+    // dumbbells: last season's hollow dot shows from the start; this season's dot slides out from it
+    const dbs = rows.map(r => { const ia = r.querySelector('i.a'), ib = r.querySelector('i.b'), seg = r.querySelector('.seg');
+      return r.matches('.db') && ia && ib && seg ? {ib, seg, from: parseFloat(ia.style.left), to: parseFloat(ib.style.left)} : null; });
     if (rows.length > 10) chart.style.fontSize = '15px';   // long lists: smaller rows, then shrink to fit the box
     const boxH = stage.querySelector('.box').clientHeight;
     if (chart.scrollHeight > boxH) chart.style.zoom = boxH / chart.scrollHeight;
@@ -140,7 +154,10 @@ SETUP = r"""async ([cid, hook, payoff, sub, logo, CSS]) => {
     T = 14.0;
     draw = t => {
       rows.forEach((r, i) => { const a = 1.8 + i * step, p = ease((t - a) / .6);
-        bars[i].forEach(({b, w}) => { b.style.width = `calc(${w} * ${p})`; });
+        if (dbs[i]) { const {ib, seg, from, to} = dbs[i], x = from + (to - from) * p;
+          ib.style.left = x + '%'; ib.style.opacity = p > 0 ? 1 : 0;
+          seg.style.left = Math.min(from, x) + '%'; seg.style.width = Math.abs(x - from) + '%'; }
+        else bars[i].forEach(({b, w}) => { b.style.width = `calc(${w} * ${p})`; });
         if (vals[i]) vals[i].style.opacity = ease((t - a - .3) / .3); });
       ask.style.opacity = 0;
       pay.style.opacity = ease((t - Math.max(6.5, 2.6 + rows.length * step)) / .4);
@@ -172,7 +189,7 @@ async def run(a):
         await pg.evaluate("window.reelAt(11.8)")          # cover: the finished chart with its payoff, before the end card
         await pg.screenshot(path=str(dest / "cover.png"))
         await b.close()
-    lines = [info["question"], "", info["payoff"] + (f" {a.sub}" if a.sub else ""),
+    lines = [info["question"], "", info["payoff"] + (("" if info["payoff"].rstrip()[-1:] in ".?!" else ".") + f" {a.sub}" if a.sub else ""),
              "", "Agree, or have I got this wrong? Tell me in the comments.", "",
              "Full post with every chart: link in bio.", "", "Data: FotMob / Opta", "", " ".join(TAGS.lower().split()[:5])]
     (dest / "caption.txt").write_text("\n".join(lines) + "\n")

@@ -69,7 +69,7 @@ To choose someone yourself, set `STAR` in `pull_match.js` to their name (heading
 
 ## Instagram reels
 
-`python scripts/make_reel.py <post>.html --chart <id>` turns one chart into a 14-second 1080x1920 Reel in `reel/<post>-<id>/`: `reel.mp4`, `cover.png` (use it as the Reel cover) and `caption.txt`. The question shows first over empty axes, then the chart builds itself: scatter dots drop in left to right, pause on "Where's <player>?", and the red dot lands last; bar charts grow row by row. It ends on the section heading as the payoff, then "Full post: link in bio". Optional `--hook`, `--payoff` and `--sub` override the text. Rendered frame by frame from the real page, so it always matches the site. Needs playwright and ffmpeg. `reel/` is gitignored. Add music in Instagram itself.
+`python scripts/make_reel.py <post>.html --chart <id>` turns one chart into a 14-second 1080x1920 Reel in `reel/<post>-<id>/`: `reel.mp4`, `cover.png` (use it as the Reel cover) and `caption.txt`. The question shows first over empty axes, then the chart builds itself: scatter dots drop in left to right, pause on "Where's <player>?", and the red dot lands last; bar charts grow row by row; dumbbells start with last season's hollow dots and slide this season's dot out from each one, with the chart's key under the hook. It ends on the section heading as the payoff, then "Full post: link in bio". Optional `--hook`, `--payoff` and `--sub` override the text. Rendered frame by frame from the real page, so it always matches the site. Needs playwright and ffmpeg. `reel/` is gitignored. Add music in Instagram itself.
 
 ## House rules
 
