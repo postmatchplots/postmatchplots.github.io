@@ -114,8 +114,8 @@ def build(match, words):
                 for s in shots if s["utd"] == utd]
 
     shotmap = {
-        "left": {"n": opp, "u": False, "shots": map_shots(False), "sub": f"{ga} goals, {xga:.2f} xG, {sa} shots"},
-        "right": {"n": "United", "u": True, "shots": map_shots(True), "sub": f"{gf} goals, {xgf:.2f} xG, {sf} shots"}}
+        "left": {"n": opp, "u": False, "shots": map_shots(False), "sub": f"{ga} goal{'' if ga == 1 else 's'}, {xga:.2f} xG, {sa} shot{'' if sa == 1 else 's'}"},
+        "right": {"n": "United", "u": True, "shots": map_shots(True), "sub": f"{gf} goal{'' if gf == 1 else 's'}, {xgf:.2f} xG, {sf} shot{'' if sf == 1 else 's'}"}}
 
     paras = lambda ps: "\n".join(f"  <p>{p}</p>" for p in ps)
     star = match.get("star")
