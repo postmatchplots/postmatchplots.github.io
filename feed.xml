@@ -6,7 +6,14 @@
   <atom:link href="https://postmatchplots.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Football, drawn with data. One question at a time, answered with charts.</description>
   <language>en-gb</language>
-  <lastBuildDate>Thu, 03 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Was United 3-1 Coventry as comfortable as it looked?</title>
+    <link>https://postmatchplots.github.io/match-coventry-united-2026-12-05.html</link>
+    <guid isPermaLink="true">https://postmatchplots.github.io/match-coventry-united-2026-12-05.html</guid>
+    <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
+    <description>United beat Coventry 3-1 at Old Trafford with 2.21 xG to 1.18. Strip out Coventry&#x27;s penalty and they made 0.39 xG from nine shots.</description>
+  </item>
   <item>
     <title>Do the match stats bars tell you who played better?</title>
     <link>https://postmatchplots.github.io/chart-crimes-match-stats-bars.html</link>
