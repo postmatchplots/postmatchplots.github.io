@@ -13,6 +13,7 @@ cards=[("home","index.html","#quality","Football, drawn with data.","One questio
 ("bruno-fernandes-decline","bruno-fernandes-decline.html","#bruno","Is Bruno Fernandes getting worse?","United at 11 games, part 5"),
 ("united-expected-points","united-expected-points.html","#xpts","So where should United actually be?","United at 11 games, part 6"),
 ("kobbie-mainoo","kobbie-mainoo.html","#both","Is Kobbie Mainoo the one thing going right?","Passing, dribbling, winning it back"),
+("lisandro-martinez","lisandro-martinez.html","#duels","Is Lisandro Martínez too small for the Premier League?","Headers, ground duels, passing"),
 ("bryan-mbeumo","bryan-mbeumo.html","#both-mb","Is Bryan Mbeumo a striker or a winger?","Shooting, creating, and the bench"),
 ("what-is-xg","what-is-xg.html","#gxg","What is xG?","Guide: how the numbers work"),
 ("what-are-percentiles","what-are-percentiles.html","#pct","What are percentiles?","Guide: how the numbers work"),
@@ -26,7 +27,7 @@ async def main(only=None):
     async with async_playwright() as p:
         b=await p.chromium.launch()
         for slug,f,sel,title,kick in todo:
-            w = 680 if sel in ("#bruno","#gxg","#quality","#forag","#xpts","#both","#race","#pct","#both-mb") else 1180
+            w = 680 if sel in ("#bruno","#gxg","#quality","#forag","#xpts","#both","#race","#pct","#both-mb","#duels") else 1180
             pg=await b.new_page(viewport={"width":w,"height":900})
             await pg.goto("file://"+R+f); await pg.wait_for_timeout(900)
             await pg.add_style_tag(content=".grow{animation:none!important}")
