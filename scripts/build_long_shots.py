@@ -86,11 +86,20 @@ def main():
     long_dep = sorted(T, key=lambda t: t['longGoals'] / max(1, t['longGoals'] + t['inGoals']), reverse=True)
     check(long_dep[0] is top, f'{sn(long_dep[0]["team"])} has the highest share of goals from distance; words say {sn(top["team"])}')
     worst = by_diff[-1]
-    P = d['topShooters'][:10]
+    cut = d['topShooters'][9]['long']
+    P = [p for p in d['topShooters'] if p['long'] >= cut]   # top ten, plus anyone tied with tenth
     bruno = next((p for p in d['topShooters'] if p['n'] == 'Bruno Fernandes'), None)
     check(bruno is not None and bruno['goals'] == 0, f'Bruno long shots {bruno and bruno["long"]}, goals {bruno and bruno["goals"]}; words say none have gone in')
     check(P[0]['n'] == 'Julio Enciso', f'most long shots: {P[0]["n"]} ({P[0]["long"]}); words name Enciso')
     one_in = round(L / G)
+    best_rate = max(T, key=lambda t: t['longGoals'] / t['long'])
+    if best_rate is top:
+        hit_note = ''
+    elif best_rate is second:
+        hit_note = f", and they actually have the best hit rate of anyone: {second['longGoals']} from {second['long']}"
+    else:
+        hit_note = f". {sn(best_rate['team'])} have the best hit rate, {best_rate['longGoals']} from {best_rate['long']}"
+    check(P[0]['xg'] < 1.58, f"{P[0]['n']} long-shot xG {P[0]['xg']}; words say less than two penalties' worth (1.58)")
     mid = sum(0.3 <= share(t) < 0.4 for t in T)
     check(mid >= 12, f'{mid} of 20 teams between 30% and 40% long-shot share; words say the split does not change much')
 
@@ -111,7 +120,7 @@ def main():
     secs = f'''<div class="sec read">
   <h2>Everyone has a go, United most of all</h2>
   <p>Across {d['matches']} league games this season, {L:,} of the {S:,} shots have come from outside the box. That's {pct(L / S)}, roughly one in three, and the split doesn't change much from team to team: {mid} of the 20 sides sit between 30% and 40%.</p>
-  <p>United are the outlier at the top: {utd['long']} of their {utd['shots']} shots, {pct(share(utd))}, have come from distance. At the other end, {sn(lows[0]['team'])} ({pct(share(lows[0]))}) and {sn(lows[1]['team'])} ({pct(share(lows[1]))}) barely bother, and they get the ball into the box instead.</p>
+  <p>United are the outlier at the top: {utd['long']} of their {utd['shots']} shots, {pct(share(utd))}, have come from distance. At the other end, {sn(lows[0]['team'])} ({pct(share(lows[0]))}) and {sn(lows[1]['team'])} ({pct(share(lows[1]))}) go long far less often and work the ball into the box instead.</p>
 </div>
 <div class="chart">
   <h3>Share of shots from outside the box</h3>
@@ -121,7 +130,7 @@ def main():
 
 <div class="sec read">
   <h2>The xG model has long shots nailed</h2>
-  <p>A shot from outside the box goes in about one time in {one_in}. Inside it, it's one in {round(IS / IG)}. Add up the expected goals for all {L:,} long shots and you get {X:.1f}. The actual number of goals: {G}. Across the whole league, distance shooting does exactly what the model says it will.</p>
+  <p>A shot from outside the box goes in about one time in {one_in}. Inside it, penalties included, it's one in {round(IS / IG)}. Add up the expected goals for all {L:,} long shots and you get {X:.1f}. The actual number of goals: {G}. Across the whole league, distance shooting does exactly what the model says it will.</p>
   <p>That's the backdrop for the real question. If one team had cracked it, with better technique or shooters picked out for it, they'd be scoring clearly more than their long shots are worth. So here's every team's goals from distance minus their xG from distance.</p>
 </div>
 <div class="chart">
@@ -132,19 +141,19 @@ def main():
 
 <div class="sec read">
   <h2>{sn(top['team'])} come closest, and that {luck_line}</h2>
-  <p>{sn(top['team'])} have scored {top['longGoals']} from {top['long']} long shots, worth {top['longXg']:.1f} xG, so {diff(top):.1f} more than expected. {sn(second['team'])} are next at +{diff(second):.1f}. At the other end, {sn(worst['team'])} have {worst['longGoals']} from {worst['long']} ({diff(worst):+.1f}).</p>
+  <p>{sn(top['team'])} have scored {top['longGoals']} from {top['long']} long shots, worth {top['longXg']:.1f} xG, so {diff(top):.1f} more than expected. {sn(second['team'])} are next at +{diff(second):.1f}{hit_note}. At the other end, {sn(worst['team'])} have {worst['longGoals']} from {worst['long']} ({diff(worst):+.1f}).</p>
   <p>Is {diff(top):.1f} a lot? Imagine a league where nobody has any special skill from distance, and every long shot goes in exactly as often as its xG says. Play {gp[-1]} games of that 20,000 times, and the luckiest team usually ends up about {luck_mean:.1f} goals ahead. That's a team you'd be calling the best long-range side in the country, purely by chance. In {pct(luck_p)} of those make-believe seasons, someone finishes at least as far ahead as {sn(top['team'])}.</p>
-  <p class="callout">{top['longGoals']} of {sn(top['team'])}'s {top['longGoals'] + top['inGoals']} goals have come from outside the box, {pct(top_share_goals)}, the most of any side. Inside it they have {top['inGoals']} from {top['inXg']:.1f} xG.</p>
+  <p class="callout">{top['longGoals']} of the {top['longGoals'] + top['inGoals']} goals {sn(top['team'])} have scored themselves (own goals aside) have come from outside the box, {pct(top_share_goals)}, the most of any side. Inside it they have {top['inGoals']} from {top['inXg']:.1f} xG.</p>
 </div>
 
 <div class="sec read">
   <h2>The specialists aren't special either</h2>
-  <p>{P[0]['n']} has taken more shots from distance than anyone, {P[0]['long']}, and scored {WORD.get(P[0]['goals'], P[0]['goals'])}. {P[1]['n']} is next with {P[1]['long']}{', and none have gone in' if P[1]['goals'] == 0 else ' and ' + WORD.get(P[1]['goals'], str(P[1]['goals'])) + ' goals'}. All {P[0]['long']} of {P[0]['n'].split()[-1]}'s efforts add up to {P[0]['xg']:.1f} xG, less than two penalties' worth. Down the top ten, nobody has more than {WORD.get(max(p['goals'] for p in P))} goals from distance. It's not a plan, it's a lottery ticket.</p>
+  <p>{P[0]['n']} has taken more shots from distance than anyone, {P[0]['long']}, and scored {WORD.get(P[0]['goals'], P[0]['goals'])}. {P[1]['n']} is next with {P[1]['long']}{', and none have gone in' if P[1]['goals'] == 0 else ' and ' + WORD.get(P[1]['goals'], str(P[1]['goals'])) + ' goals'}. All {P[0]['long']} of {P[0]['n'].split()[-1]}'s efforts add up to {P[0]['xg']:.1f} xG, less than two penalties' worth. Down this list, nobody has more than {WORD.get(max(p['goals'] for p in P))} goals from distance. It's not a plan, it's a lottery ticket.</p>
 </div>
 <div class="chart">
   <h3>Most shots from outside the box</h3>
   <div class="rows" id="who"></div>
-  <p class="cap">The ten players with the most shots from outside the box. Bar = shots; on the right, goals scored of shots taken. Hover a row for the club and xG.</p>
+  <p class="cap">Everyone with {cut} or more shots from outside the box. Bar = shots; on the right, goals scored of shots taken. Hover a row for the club and xG.</p>
 </div>
 
 <div class="sec read">
@@ -204,7 +213,7 @@ def main():
 <section class="band pitchband"><div class="wrap">
   <p class="small" style="color:#c9d4cd;margin-bottom:10px">The long-shot table &nbsp;/&nbsp; {pubtxt}</p>
   <h1 style="max-width:900px">{title}</h1>
-  <p class="stand">Not really. About a third of Premier League shots come from outside the box, and roughly one in {one_in} goes in, for pretty much everyone. {sn(top['team'])} are furthest ahead of what their long shots were worth, and by about as much as pure chance would hand one of the 20 teams by now. United shoot from distance more than anybody, and get the usual return.</p>
+  <p class="stand">Not really. About a third of Premier League shots come from outside the box, and roughly one in {one_in} goes in. {sn(top['team'])} are furthest ahead of what their long shots were worth, and by about as much as pure chance would hand one of the 20 teams by now. United shoot from distance more than anybody, and get {'a bit less than' if utd['longGoals'] < utd['longXg'] else 'about'} the usual return: {utd['longGoals']} goals from {utd['long']}.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">

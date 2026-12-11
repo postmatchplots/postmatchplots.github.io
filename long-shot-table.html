@@ -37,7 +37,7 @@
 <section class="band pitchband"><div class="wrap">
   <p class="small" style="color:#c9d4cd;margin-bottom:10px">The long-shot table &nbsp;/&nbsp; 17 December 2026</p>
   <h1 style="max-width:900px">Does anyone make long shots pay?</h1>
-  <p class="stand">Not really. About a third of Premier League shots come from outside the box, and roughly one in 25 goes in, for pretty much everyone. Tottenham are furthest ahead of what their long shots were worth, and by about as much as pure chance would hand one of the 20 teams by now. United shoot from distance more than anybody, and get the usual return.</p>
+  <p class="stand">Not really. About a third of Premier League shots come from outside the box, and roughly one in 25 goes in. Tottenham are furthest ahead of what their long shots were worth, and by about as much as pure chance would hand one of the 20 teams by now. United shoot from distance more than anybody, and get a bit less than the usual return: 3 goals from 117.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -48,7 +48,7 @@
 <div class="sec read">
   <h2>Everyone has a go, United most of all</h2>
   <p>Across 140 league games this season, 1,342 of the 3,858 shots have come from outside the box. That's 35%, roughly one in three, and the split doesn't change much from team to team: 14 of the 20 sides sit between 30% and 40%.</p>
-  <p>United are the outlier at the top: 117 of their 265 shots, 44%, have come from distance. At the other end, Brentford (24%) and Man City (23%) barely bother, and they get the ball into the box instead.</p>
+  <p>United are the outlier at the top: 117 of their 265 shots, 44%, have come from distance. At the other end, Brentford (24%) and Man City (23%) go long far less often and work the ball into the box instead.</p>
 </div>
 <div class="chart">
   <h3>Share of shots from outside the box</h3>
@@ -58,7 +58,7 @@
 
 <div class="sec read">
   <h2>The xG model has long shots nailed</h2>
-  <p>A shot from outside the box goes in about one time in 25. Inside it, it's one in 8. Add up the expected goals for all 1,342 long shots and you get 53.9. The actual number of goals: 54. Across the whole league, distance shooting does exactly what the model says it will.</p>
+  <p>A shot from outside the box goes in about one time in 25. Inside it, penalties included, it's one in 8. Add up the expected goals for all 1,342 long shots and you get 53.9. The actual number of goals: 54. Across the whole league, distance shooting does exactly what the model says it will.</p>
   <p>That's the backdrop for the real question. If one team had cracked it, with better technique or shooters picked out for it, they'd be scoring clearly more than their long shots are worth. So here's every team's goals from distance minus their xG from distance.</p>
 </div>
 <div class="chart">
@@ -69,19 +69,19 @@
 
 <div class="sec read">
   <h2>Tottenham come closest, and that looks a lot like luck</h2>
-  <p>Tottenham have scored 6 from 75 long shots, worth 2.5 xG, so 3.5 more than expected. Hull are next at +2.8. At the other end, Liverpool have 2 from 92 (-2.5).</p>
+  <p>Tottenham have scored 6 from 75 long shots, worth 2.5 xG, so 3.5 more than expected. Hull are next at +2.8, and they actually have the best hit rate of anyone: 5 from 55. At the other end, Liverpool have 2 from 92 (-2.5).</p>
   <p>Is 3.5 a lot? Imagine a league where nobody has any special skill from distance, and every long shot goes in exactly as often as its xG says. Play 14 games of that 20,000 times, and the luckiest team usually ends up about 3.4 goals ahead. That's a team you'd be calling the best long-range side in the country, purely by chance. In 46% of those make-believe seasons, someone finishes at least as far ahead as Tottenham.</p>
-  <p class="callout">6 of Tottenham's 15 goals have come from outside the box, 40%, the most of any side. Inside it they have 9 from 16.1 xG.</p>
+  <p class="callout">6 of the 15 goals Tottenham have scored themselves (own goals aside) have come from outside the box, 40%, the most of any side. Inside it they have 9 from 16.1 xG.</p>
 </div>
 
 <div class="sec read">
   <h2>The specialists aren't special either</h2>
-  <p>Julio Enciso has taken more shots from distance than anyone, 36, and scored two. Bruno Fernandes is next with 29, and none have gone in. All 36 of Enciso's efforts add up to 1.4 xG, less than two penalties' worth. Down the top ten, nobody has more than two goals from distance. It's not a plan, it's a lottery ticket.</p>
+  <p>Julio Enciso has taken more shots from distance than anyone, 36, and scored two. Bruno Fernandes is next with 29, and none have gone in. All 36 of Enciso's efforts add up to 1.4 xG, less than two penalties' worth. Down this list, nobody has more than two goals from distance. It's not a plan, it's a lottery ticket.</p>
 </div>
 <div class="chart">
   <h3>Most shots from outside the box</h3>
   <div class="rows" id="who"></div>
-  <p class="cap">The ten players with the most shots from outside the box. Bar = shots; on the right, goals scored of shots taken. Hover a row for the club and xG.</p>
+  <p class="cap">Everyone with 15 or more shots from outside the box. Bar = shots; on the right, goals scored of shots taken. Hover a row for the club and xG.</p>
 </div>
 
 <div class="sec read">
@@ -114,7 +114,7 @@
   const D = [["Tottenham", 3.5, 6, 75, 2.5], ["Hull", 2.81, 5, 55, 2.19], ["Brighton", 2.2, 6, 88, 3.8], ["Coventry", 1.51, 4, 64, 2.49], ["Chelsea", 1.5, 4, 74, 2.5], ["Man City", 1.1, 3, 48, 1.9], ["Newcastle", 0.59, 3, 68, 2.41], ["Ipswich", 0.57, 3, 62, 2.43], ["Arsenal", 0.34, 3, 57, 2.66], ["Brentford", 0.22, 2, 45, 1.78], ["Crystal Palace", -0.51, 2, 49, 2.51], ["Sunderland", -1.02, 1, 55, 2.02], ["Everton", -1.09, 1, 60, 2.09], ["Fulham", -1.09, 1, 45, 2.09], ["Man Utd", -1.3, 3, 117, 4.3], ["Nott'm Forest", -1.4, 2, 86, 3.4], ["Leeds", -1.63, 1, 63, 2.63], ["Aston Villa", -1.63, 1, 64, 2.63], ["Bournemouth", -2.09, 1, 75, 3.09], ["Liverpool", -2.49, 2, 92, 4.49]];
   PMP.diverge(document.getElementById('diff'), {rows: D.map(r => ({n: r[0], v: r[1], u: U(r[0])})), f: v => v.toFixed(1)});
   document.querySelectorAll('#diff .row').forEach((el, i) => el.title = `${D[i][2]} goals from ${D[i][3]} long shots, ${D[i][4].toFixed(1)} xG`);
-  const W = [["Julio Enciso", "Ipswich", 36, 2, 1.43], ["Bruno Fernandes", "Man Utd", 29, 0, 0.93], ["Dominik Szoboszlai", "Liverpool", 28, 1, 1.46], ["Morgan Rogers", "Chelsea", 17, 1, 0.54], ["Cole Palmer", "Chelsea", 17, 1, 0.47], ["Yasin Ayari", "Brighton", 16, 1, 0.75], ["Mohamed Belloumi", "Hull", 16, 1, 0.6], ["James McAtee", "Nott'm Forest", 16, 0, 0.61], ["Diego Gómez", "Brighton", 15, 2, 0.37], ["Marcus Tavernier", "Bournemouth", 15, 0, 0.59]];
+  const W = [["Julio Enciso", "Ipswich", 36, 2, 1.43], ["Bruno Fernandes", "Man Utd", 29, 0, 0.93], ["Dominik Szoboszlai", "Liverpool", 28, 1, 1.46], ["Morgan Rogers", "Chelsea", 17, 1, 0.54], ["Cole Palmer", "Chelsea", 17, 1, 0.47], ["Yasin Ayari", "Brighton", 16, 1, 0.75], ["Mohamed Belloumi", "Hull", 16, 1, 0.6], ["James McAtee", "Nott'm Forest", 16, 0, 0.61], ["Diego Gómez", "Brighton", 15, 2, 0.37], ["Marcus Tavernier", "Bournemouth", 15, 0, 0.59], ["Alexis Mac Allister", "Liverpool", 15, 0, 0.71], ["James Garner", "Everton", 15, 0, 0.76]];
   const wl = Object.fromEntries(W.map(r => [r[0], r]));
   PMP.rows(document.getElementById('who'), {rows: W.map(r => ({n: r[0], v: r[2], u: r[1] === 'Man Utd'})), f: v => v});
   document.querySelectorAll('#who .row').forEach((el, i) => { const r = W[i]; el.querySelector('.v').textContent = `${r[3]} of ${r[2]}`; el.title = `${r[1]}: ${r[3]} ${r[3] === 1 ? 'goal' : 'goals'} from ${r[2]} long shots, ${r[4].toFixed(1)} xG`; });
