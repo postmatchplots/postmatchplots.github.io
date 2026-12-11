@@ -21,6 +21,7 @@ cards=[("home","index.html","#quality","Football, drawn with data.","One questio
 ("how-to-read-match-in-one-chart","how-to-read-match-in-one-chart.html","#race","How to read a Match in one chart","Guide: how the numbers work"),
 ("stat-glossary","stat-glossary.html","#norms","Stat glossary","Guide: every stat in plain English"),
 ("chart-crimes-match-stats-bars","chart-crimes-match-stats-bars.html","#crime","Do the match stats bars tell you who played better?","Chart crimes #1"),
+("long-shot-table","long-shot-table.html","#diff","Does anyone make long shots pay?","Every team's goals from distance, against xG"),
 ("match-coventry-united-2026-12-05","match-coventry-united-2026-12-05.html","#race","Was United 3-1 Coventry as comfortable as it looked?","Match in one chart: United 3-1 Coventry"),
 ("match-crystal-palace-united-2026-12-13","match-crystal-palace-united-2026-12-13.html","#race","How did United lose to the bottom side?","Match in one chart: Palace 2-1 United")]
 async def main(only=None):
