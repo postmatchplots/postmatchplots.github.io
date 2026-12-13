@@ -177,6 +177,9 @@ def build(match, words):
     d = datetime.strptime(match["date"], "%Y-%m-%d")
     nice_date = f"{d.day} {d.strftime('%B %Y')}"
     scoreline = f"United {gf}-{ga} {opp}" if home else f"{opp} {ga}-{gf} United"
+    # The stat strip reads like the scoreline: home side first
+    teams = f"United v {opp}" if home else f"{opp} v United"
+    hf = lambda u, o: f"{u}-{o}" if home else f"{o}-{u}"
     published = words.get("published") or date.today().isoformat()
     slug = words["slug"]
     url = BASE + slug + ".html"
@@ -236,7 +239,7 @@ def build(match, words):
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <div class="figs"><div class="fg"><div class="num">{gf}-{ga}</div><div class="lab">United's score first</div></div><div class="fg"><div class="num{' red' if xgf < xga else ''}">{xgf:.2f}-{xga:.2f}</div><div class="lab">expected goals (xG)</div></div><div class="fg"><div class="num">{sf}-{sa}</div><div class="lab">shots, with {poss[0]}% of the ball</div></div><div class="fg"><div class="num">{bc[0]}-{bc[1]}</div><div class="lab">big chances</div></div></div>
+  <div class="figs"><div class="fg"><div class="num">{hf(gf, ga)}</div><div class="lab">{e(teams)}</div></div><div class="fg"><div class="num{' red' if xgf < xga else ''}">{hf(f"{xgf:.2f}", f"{xga:.2f}")}</div><div class="lab">expected goals (xG)</div></div><div class="fg"><div class="num">{hf(sf, sa)}</div><div class="lab">shots, with United on {poss[0]}% of the ball</div></div><div class="fg"><div class="num">{hf(bc[0], bc[1])}</div><div class="lab">big chances</div></div></div>
 </div></section>
 
 <article class="band" style="padding-top:8px"><div class="wrap">
