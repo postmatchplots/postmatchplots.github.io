@@ -76,6 +76,10 @@ def main():
     u_rank = by_share.index(utd) + 1
     check(u_rank == 1, f'United {ordinal(u_rank)} for share of shots from distance ({pct(share(utd), 1)}); words say highest')
     lows = by_share[-2:]
+    next_long = max((t for t in T if t is not utd), key=lambda t: t['long'])
+    check(next_long['long'] < 100 < utd['long'], f"United {utd['long']} long shots, next {sn(next_long['team'])} {next_long['long']}; words say nobody else has had 100")
+    most = max(T, key=lambda t: t['shots'])
+    check(most is utd, f"most shots: {sn(most['team'])} ({most['shots']}); words say United")
     diff = lambda t: t['longGoals'] - t['longXg']
     by_diff = sorted(T, key=diff, reverse=True)
     top = by_diff[0]; second = by_diff[1]
@@ -120,7 +124,7 @@ def main():
     secs = f'''<div class="sec read">
   <h2>Everyone has a go, United most of all</h2>
   <p>Across {d['matches']} league games this season, {L:,} of the {S:,} shots have come from outside the box. That's {pct(L / S)}, roughly one in three, and the split doesn't change much from team to team: {mid} of the 20 sides sit between 30% and 40%.</p>
-  <p>United are the outlier at the top: {utd['long']} of their {utd['shots']} shots, {pct(share(utd))}, have come from distance. At the other end, {sn(lows[0]['team'])} ({pct(share(lows[0]))}) and {sn(lows[1]['team'])} ({pct(share(lows[1]))}) go long far less often and work the ball into the box instead.</p>
+  <p>United are top of the pile. They've had more shots than anyone, {utd['shots']}, and {utd['long']} of them, {pct(share(utd))}, have come from distance. No other side has had even 100 long shots; {sn(next_long['team'])} are next with {next_long['long']}. At the other end, {sn(lows[0]['team'])} ({pct(share(lows[0]))}) and {sn(lows[1]['team'])} ({pct(share(lows[1]))}) go long far less often and work the ball into the box instead.</p>
 </div>
 <div class="chart">
   <h3>Share of shots from outside the box</h3>
@@ -130,7 +134,7 @@ def main():
 
 <div class="sec read">
   <h2>The xG model has long shots nailed</h2>
-  <p>A shot from outside the box goes in about one time in {one_in}. Inside it, penalties included, it's one in {round(IS / IG)}. Add up the expected goals for all {L:,} long shots and you get {X:.1f}. The actual number of goals: {G}. Across the whole league, distance shooting does exactly what the model says it will.</p>
+  <p>A shot from outside the box goes in about one time in {one_in}. Inside it, penalties included, it's one in {round(IS / IG)}. Add up the expected goals for all {L:,} long shots and you get {X:.1f}. The actual number of goals: {G}. Across the whole league, distance shooting does almost exactly what the model says it will.</p>
   <p>That's the backdrop for the real question. If one team had cracked it, with better technique or shooters picked out for it, they'd be scoring clearly more than their long shots are worth. So here's every team's goals from distance minus their xG from distance.</p>
 </div>
 <div class="chart">
@@ -158,7 +162,7 @@ def main():
 
 <div class="sec read">
   <h2>The answer</h2>
-  <p>Not really. Long shots go in about one time in {one_in}, give or take a bit of luck for each team, and the model that says so is spot on across the league. {sn(top['team'])} are ahead of it, but by about as much as the luckiest team would be anyway. For United, who shoot from distance more than anyone, that's the point: every 25-yard hit is a one-in-{one_in} chance that was taken instead of looking for a better one.</p>
+  <p>Not really. Long shots go in about one time in {one_in}, give or take a bit of luck for each team, and the model that says so is very close across the league. {sn(top['team'])} are ahead of it, but by about as much as the luckiest team would be anyway. For United, who shoot from distance more than anyone, that's the point: every 25-yard hit is a one-in-{one_in} chance that was taken instead of looking for a better one.</p>
 </div>
 <div class="sec read">
   <h3>How this was made</h3>
@@ -213,7 +217,7 @@ def main():
 <section class="band pitchband"><div class="wrap">
   <p class="small" style="color:#c9d4cd;margin-bottom:10px">The long-shot table &nbsp;/&nbsp; {pubtxt}</p>
   <h1 style="max-width:900px">{title}</h1>
-  <p class="stand">Not really. About a third of Premier League shots come from outside the box, and roughly one in {one_in} goes in. {sn(top['team'])} are furthest ahead of what their long shots were worth, and by about as much as pure chance would hand one of the 20 teams by now. United shoot from distance more than anybody, and get {'a bit less than' if utd['longGoals'] < utd['longXg'] else 'about'} the usual return: {utd['longGoals']} goals from {utd['long']}.</p>
+  <p class="stand">On Monday Night Football this week, Jamie Carragher called United's shot count a waste of time once you look at the quality, with the shots from outside the box a big part of it. He's got a point: they've scored {utd['longGoals']} from {utd['long']} out there. But does anyone make long shots pay? Not really. Roughly one long shot in {one_in} goes in, and the team furthest ahead of their xG, {sn(top['team'])}, are ahead by about as much as pure chance would hand one of the 20 by now.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
