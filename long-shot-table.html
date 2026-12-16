@@ -37,7 +37,7 @@
 <section class="band pitchband"><div class="wrap">
   <p class="small" style="color:#c9d4cd;margin-bottom:10px">The long-shot table &nbsp;/&nbsp; 17 December 2026</p>
   <h1 style="max-width:900px">Does anyone make long shots pay?</h1>
-  <p class="stand">On Monday Night Football this week, Jamie Carragher called United's shot count a waste of time once you look at the quality, with the shots from outside the box a big part of it. He's got a point: they've scored 3 from 123 out there. But does anyone make long shots pay? Not really. Roughly one long shot in 26 goes in, and the team furthest ahead of their xG, Tottenham, are ahead by about as much as pure chance would hand one of the 20 by now.</p>
+  <p class="stand">On Monday Night Football this week, Jamie Carragher called United's shot count a waste of time once you look at the quality, with the shots from outside the box a big part of it. He's got a point: they've scored 3 from 123 out there. But nobody else is doing much better than luck would.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -47,7 +47,7 @@
 <article class="band" style="padding-top:8px"><div class="wrap">
 <div class="sec read">
   <h2>Everyone has a go, United most of all</h2>
-  <p>Across 150 league games this season, 1,434 of the 4,155 shots have come from outside the box. That's 35%, roughly one in three, and the split doesn't change much from team to team: 14 of the 20 sides sit between 30% and 40%.</p>
+  <p>Across 150 league games this season, 1,434 of the 4,154 shots have come from outside the box. That's 35%, roughly one in three, and the split doesn't change much from team to team: 14 of the 20 sides sit between 30% and 40%.</p>
   <p>United are top of the pile. They've had more shots than anyone, 290, and 123 of them, 42%, have come from distance. No other side has had even 100 long shots; Liverpool are next with 95. At the other end, Brentford (23%) and Man City (22%) go long far less often and work the ball into the box instead.</p>
 </div>
 <div class="chart">
@@ -64,7 +64,7 @@
 <div class="chart">
   <h3>Goals from outside the box, minus expected goals</h3>
   <div class="rows" id="diff"></div>
-  <p class="cap">All 20 PL teams. Right of the line: more long-range goals than the shots were worth. Hover a row for the numbers.</p>
+  <p class="cap">All 20 PL teams. Right of the line: more long-range goals than the shots were worth.</p>
 </div>
 
 <div class="sec read">
@@ -81,12 +81,12 @@
 <div class="chart">
   <h3>Most shots from outside the box</h3>
   <div class="rows" id="who"></div>
-  <p class="cap">Everyone with 15 or more shots from outside the box. Bar = shots; on the right, goals scored of shots taken. Hover a row for the club and xG.</p>
+  <p class="cap">Everyone with 15 or more shots from outside the box. Bar = shots; on the right, goals scored of shots taken.</p>
 </div>
 
 <div class="sec read">
   <h2>The answer</h2>
-  <p>Not really. Long shots go in about one time in 26, give or take a bit of luck for each team, and the model that says so is very close across the league. Tottenham are ahead of it, but by about as much as the luckiest team would be anyway. For United, who shoot from distance more than anyone, that's the point: every 25-yard hit is a one-in-26 chance that was taken instead of looking for a better one.</p>
+  <p>Not really. Long shots go in about one time in 26, give or take a bit of luck for each team, and the model that says so is very close across the league. Tottenham are ahead of it, but by about as much as the luckiest team would be anyway. For United, who shoot from distance more than anyone, that's the point: the average long shot is a one-in-26 chance, taken instead of looking for a better one.</p>
 </div>
 <div class="sec read">
   <h3>How this was made</h3>
@@ -109,7 +109,7 @@
 <script>
 {
   const U = n => n === 'Man Utd';
-  const S = [["Man Utd", 42.4, 123, 290], ["Coventry", 40.3, 71, 176], ["Ipswich", 39.8, 66, 166], ["Nott'm Forest", 39.6, 91, 230], ["Newcastle", 39.1, 72, 184], ["Hull", 37.7, 60, 159], ["Sunderland", 36.6, 60, 164], ["Tottenham", 36.4, 83, 228], ["Chelsea", 36.2, 77, 213], ["Liverpool", 36.1, 95, 263], ["Leeds", 35.6, 69, 194], ["Brighton", 35.5, 92, 259], ["Bournemouth", 35.2, 80, 227], ["Everton", 33.2, 68, 205], ["Aston Villa", 33.0, 70, 212], ["Crystal Palace", 32.9, 51, 155], ["Arsenal", 28.9, 59, 204], ["Fulham", 25.1, 50, 199], ["Brentford", 23.0, 47, 204], ["Man City", 22.4, 50, 223]];
+  const S = [["Man Utd", 42.4, 123, 290], ["Coventry", 40.3, 71, 176], ["Ipswich", 39.8, 66, 166], ["Nott'm Forest", 39.6, 91, 230], ["Newcastle", 39.1, 72, 184], ["Hull", 37.7, 60, 159], ["Sunderland", 36.6, 60, 164], ["Tottenham", 36.4, 83, 228], ["Chelsea", 36.2, 77, 213], ["Liverpool", 36.1, 95, 263], ["Leeds", 35.6, 69, 194], ["Brighton", 35.5, 92, 259], ["Bournemouth", 35.2, 80, 227], ["Everton", 33.2, 68, 205], ["Aston Villa", 33.0, 70, 212], ["Crystal Palace", 32.9, 51, 155], ["Arsenal", 28.9, 59, 204], ["Fulham", 25.1, 50, 199], ["Brentford", 23.2, 47, 203], ["Man City", 22.4, 50, 223]];
   PMP.rows(document.getElementById('share'), {rows: S.map(r => ({n: r[0], v: r[1], u: U(r[0])})), max: 50, f: v => v.toFixed(0) + '%'});
   const D = [["Tottenham", 3.27, 6, 83, 2.73], ["Hull", 2.64, 5, 60, 2.36], ["Brighton", 2.04, 6, 92, 3.96], ["Chelsea", 1.39, 4, 77, 2.61], ["Coventry", 1.19, 4, 71, 2.81], ["Man City", 1.03, 3, 50, 1.97], ["Newcastle", 0.46, 3, 72, 2.54], ["Ipswich", 0.45, 3, 66, 2.55], ["Arsenal", 0.31, 3, 59, 2.69], ["Brentford", 0.11, 2, 47, 1.89], ["Crystal Palace", -0.6, 2, 51, 2.6], ["Fulham", -1.17, 1, 50, 2.17], ["Sunderland", -1.22, 1, 60, 2.22], ["Aston Villa", -1.22, 2, 70, 3.22], ["Everton", -1.28, 1, 68, 2.28], ["Nott'm Forest", -1.54, 2, 91, 3.54], ["Man Utd", -1.55, 3, 123, 4.55], ["Leeds", -1.82, 1, 69, 2.82], ["Bournemouth", -2.35, 1, 80, 3.35], ["Liverpool", -2.62, 2, 95, 4.62]];
   PMP.diverge(document.getElementById('diff'), {rows: D.map(r => ({n: r[0], v: r[1], u: U(r[0])})), f: v => v.toFixed(1)});

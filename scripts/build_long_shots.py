@@ -140,7 +140,7 @@ def main():
 <div class="chart">
   <h3>Goals from outside the box, minus expected goals</h3>
   <div class="rows" id="diff"></div>
-  <p class="cap">All 20 PL teams. Right of the line: more long-range goals than the shots were worth. Hover a row for the numbers.</p>
+  <p class="cap">All 20 PL teams. Right of the line: more long-range goals than the shots were worth.</p>
 </div>
 
 <div class="sec read">
@@ -157,12 +157,12 @@ def main():
 <div class="chart">
   <h3>Most shots from outside the box</h3>
   <div class="rows" id="who"></div>
-  <p class="cap">Everyone with {cut} or more shots from outside the box. Bar = shots; on the right, goals scored of shots taken. Hover a row for the club and xG.</p>
+  <p class="cap">Everyone with {cut} or more shots from outside the box. Bar = shots; on the right, goals scored of shots taken.</p>
 </div>
 
 <div class="sec read">
   <h2>The answer</h2>
-  <p>Not really. Long shots go in about one time in {one_in}, give or take a bit of luck for each team, and the model that says so is very close across the league. {sn(top['team'])} are ahead of it, but by about as much as the luckiest team would be anyway. For United, who shoot from distance more than anyone, that's the point: every 25-yard hit is a one-in-{one_in} chance that was taken instead of looking for a better one.</p>
+  <p>Not really. Long shots go in about one time in {one_in}, give or take a bit of luck for each team, and the model that says so is very close across the league. {sn(top['team'])} are ahead of it, but by about as much as the luckiest team would be anyway. For United, who shoot from distance more than anyone, that's the point: the average long shot is a one-in-{one_in} chance, taken instead of looking for a better one.</p>
 </div>
 <div class="sec read">
   <h3>How this was made</h3>
@@ -217,7 +217,7 @@ def main():
 <section class="band pitchband"><div class="wrap">
   <p class="small" style="color:#c9d4cd;margin-bottom:10px">The long-shot table &nbsp;/&nbsp; {pubtxt}</p>
   <h1 style="max-width:900px">{title}</h1>
-  <p class="stand">On Monday Night Football this week, Jamie Carragher called United's shot count a waste of time once you look at the quality, with the shots from outside the box a big part of it. He's got a point: they've scored {utd['longGoals']} from {utd['long']} out there. But does anyone make long shots pay? Not really. Roughly one long shot in {one_in} goes in, and the team furthest ahead of their xG, {sn(top['team'])}, are ahead by about as much as pure chance would hand one of the 20 by now.</p>
+  <p class="stand">On Monday Night Football this week, Jamie Carragher called United's shot count a waste of time once you look at the quality, with the shots from outside the box a big part of it. He's got a point: they've scored {utd['longGoals']} from {utd['long']} out there. But nobody else is doing much better than luck would.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
