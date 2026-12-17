@@ -6,7 +6,14 @@
   <atom:link href="https://postmatchplots.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Football, drawn with data. One question at a time, answered with charts.</description>
   <language>en-gb</language>
-  <lastBuildDate>Mon, 14 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Does anyone make long shots pay?</title>
+    <link>https://postmatchplots.github.io/long-shot-table.html</link>
+    <guid isPermaLink="true">https://postmatchplots.github.io/long-shot-table.html</guid>
+    <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
+    <description>35% of Premier League shots come from outside the box and about one in 26 goes in. Tottenham are furthest ahead of their xG from distance, by about what chance alone would produce.</description>
+  </item>
   <item>
     <title>How did United lose to the bottom side?</title>
     <link>https://postmatchplots.github.io/match-crystal-palace-united-2026-12-13.html</link>
