@@ -6,7 +6,14 @@
   <atom:link href="https://postmatchplots.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Football, drawn with data. One question at a time, answered with charts.</description>
   <language>en-gb</language>
-  <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Did United deserve to lose at Arsenal?</title>
+    <link>https://postmatchplots.github.io/match-arsenal-united-2026-12-20.html</link>
+    <guid isPermaLink="true">https://postmatchplots.github.io/match-arsenal-united-2026-12-20.html</guid>
+    <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Arsenal beat United 3-2 at the Emirates. United won the xG 2.84 to 1.20, but Arsenal&#x27;s three goals came from chances worth 0.61 between them.</description>
+  </item>
   <item>
     <title>Does anyone make long shots pay?</title>
     <link>https://postmatchplots.github.io/long-shot-table.html</link>
