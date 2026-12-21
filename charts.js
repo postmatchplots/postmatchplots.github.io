@@ -173,7 +173,7 @@ window.PMP = (() => {
       }
       ends.forEach(e => {
         o += `<text x="${X(end) + 8}" y="${e.y - 2}" style="font-weight:600;fill:${e.t.u ? '#fff' : '#c9d4cd'}">${esc(e.t.n)}</text>`;
-        o += `<text class="tick" x="${X(end) + 8}" y="${e.y + 14}">${e.v.toFixed(2)} xG</text>`;
+        o += `<text class="tick" x="${X(end) + 8}" y="${e.y + 14}">${(Math.round(e.v * 100 + 1e-6) / 100).toFixed(2)} xG</text>`;
       });
       return o;
     });

@@ -23,7 +23,8 @@ cards=[("home","index.html","#quality","Football, drawn with data.","One questio
 ("chart-crimes-match-stats-bars","chart-crimes-match-stats-bars.html","#crime","Do the match stats bars tell you who played better?","Chart crimes #1"),
 ("long-shot-table","long-shot-table.html","#diff","Does anyone make long shots pay?","Every team's goals from distance, against xG"),
 ("match-coventry-united-2026-12-05","match-coventry-united-2026-12-05.html","#race","Was United 3-1 Coventry as comfortable as it looked?","Match in one chart: United 3-1 Coventry"),
-("match-crystal-palace-united-2026-12-13","match-crystal-palace-united-2026-12-13.html","#race","How did United lose to the bottom side?","Match in one chart: Palace 2-1 United")]
+("match-crystal-palace-united-2026-12-13","match-crystal-palace-united-2026-12-13.html","#race","How did United lose to the bottom side?","Match in one chart: Palace 2-1 United"),
+("match-arsenal-united-2026-12-20","match-arsenal-united-2026-12-20.html","#race","Did United deserve to lose at Arsenal?","Match in one chart: Arsenal 3-2 United")]
 async def main(only=None):
     todo=[c for c in cards if not only or c[0] in only]
     async with async_playwright() as p:
