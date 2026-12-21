@@ -141,7 +141,7 @@ def build(match, words):
         swing = star.get("swing")
         if pick == "swing":
             heading = ("Off his usual game: " if (swing or 0) < 0 else "Better than his usual: ") + star["n"]
-            why = "Picked because, of the United players who played an hour, his numbers were furthest from his own average. "
+            why = "Picked because, of the United players who played an hour and have 900+ league minutes this season, his numbers were furthest from his own average. "
         elif pick == "chosen":
             heading = "Player in focus: " + star["n"]
             why = ""

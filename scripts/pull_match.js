@@ -14,7 +14,7 @@ for (const s of (c.stats?.Periods?.All?.stats?.find(x => x.key === 'top_stats' |
   if (Array.isArray(s.stats)) top[s.key || s.title] = uh ? s.stats : [s.stats[1], s.stats[0]];
 // ---- The player chart. Who gets it depends on the result:
 //   win or draw: the star performer, United's best-rated outfielder (60+ minutes)
-//   loss: the player whose numbers strayed furthest from his own season average, either way (60+ minutes, 270+ league minutes)
+//   loss: the player whose numbers strayed furthest from his own season average, either way (60+ minutes, 900+ league minutes, so his average means something)
 // STAR names a player yourself; PICK forces 'star' or 'swing' whatever the result.
 // His numbers from the match sit beside his own season average per 90 (and, as a fallback for players
 // with few minutes, the average per 90 of PL players in his position group with 450+ minutes).
@@ -90,7 +90,7 @@ const profile = async x => {
     const own = by[pid] ?? (isRate || name.startsWith('phys_') || !seasonMins ? null : 0);
     slices.push({k, lab, cat, raw: +(+raw).toFixed(2), p90: +val.toFixed(2), own90: own == null ? null : +(+own).toFixed(3), avg90: avg == null ? null : +avg.toFixed(3), isRate: !!isRate});
   }
-  const swing = seasonMins >= 270 ? swingOf(slices, mins) : null;
+  const swing = seasonMins >= 900 ? swingOf(slices, mins) : null;
   return {n: x.p.name, grp, mins, seasonMins, rating: x.s['FotMob rating'], pool: pool.length, slices, swing: swing == null ? null : +swing.toFixed(3)};
 };
 const gfor = evs.filter(e => e.type === 'Goal' && e.isHome === uh).length, gagainst = evs.filter(e => e.type === 'Goal' && e.isHome !== uh).length;
