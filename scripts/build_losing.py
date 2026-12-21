@@ -113,6 +113,9 @@ def main():
     check(u11['L']['xga'] < u['L']['xga'], '11 v 11 makes the defending smaller (words say so)')
     check(u['L']['per'] > u['D']['per'], 'xG per shot higher behind than level (words say the shots get a bit better)')
     uLx = T[UTD]['L']
+    small_hi = [n for n in T if n not in q and T[n]['L'][0] > 0 and R[n]['L']['xg'] > u['L']['xg']]
+    small_note = ''.join(f" ({sn(n)} have been even better, {R[n]['L']['xg']:.2f}, but they've only been behind for {T[n]['L'][0]} minutes all season.)" for n in small_hi)
+    check(len(small_hi) <= 1, f'teams under {MIN_LOSING} losing minutes who out-create United when behind: {[sn(n) for n in small_hi]} (named in the words)')
     n_down = sum(1 for n in q if lift[n] < 0)
     check(n_down >= 5, f'{n_down} of {len(q)} sides create less when losing than level (words say so)')
     chances_per_game = uL / 90
@@ -143,7 +146,7 @@ def main():
 <div class="sec read">
   <h2>Going behind switches something on</h2>
   <p>You'd expect any team to attack more once they're behind, with the side in front happy to sit back. On average it's barely a nudge. Across the league, teams create {lg['D']['xg']:.2f} xG per 90 minutes when level and {lg['L']['xg']:.2f} when losing, and {WORD[n_down]} of the {len(q)} sides here actually create less once they go behind.</p>
-  <p>United jump from {u['D']['xg']:.2f} to {u['L']['xg']:.2f}. That's the {nth(att_rank)} most dangerous attack in the league when behind, behind only {' and '.join(sn(n) for n in by_att[:att_rank - 1])}. They take more shots ({u['D']['shots']:.1f} per 90 level, {u['L']['shots']:.1f} behind) and slightly better ones ({u['D']['per']:.2f} xG a shot, up to {u['L']['per']:.2f}). Oddly, the long-range habit doesn't change: {u['D']['out']:.0%} of their shots come from outside the box when level, {u['L']['out']:.0%} when behind.</p>
+  <p>United jump from {u['D']['xg']:.2f} to {u['L']['xg']:.2f}. Of the {len(q)} sides who've spent {MIN_LOSING} minutes or more behind, only {' and '.join(sn(n) for n in by_att[:att_rank - 1])} create more.{small_note} They take more shots ({u['D']['shots']:.1f} per 90 level, {u['L']['shots']:.1f} behind) and slightly better ones ({u['D']['per']:.2f} xG a shot, up to {u['L']['per']:.2f}). Oddly, the long-range habit doesn't change: {u['D']['out']:.0%} of their shots come from outside the box when level, {u['L']['out']:.0%} when behind.</p>
 </div>
 <div class="chart">
   <h3>Chances created when level and when losing</h3>
@@ -164,7 +167,7 @@ def main():
 
 <div class="sec read">
   <p class="callout">That version of United has been worth something. Of their {all_pts} points, {comeback_pts} came from games they were losing at some stage: {names(comeback)}.</p>
-  <p>Red cards muddy this a bit. United have had two players sent off, both in defeats (Yoro after 8 minutes at Liverpool, Martínez at Chelsea), and played against ten men at Old Trafford twice. Count only the minutes before any red card and the attack gets better still ({u11['L']['xg']:.2f} xG per 90 when behind, {nth(att11_rank)} in the league), while the defending looks less wild ({u11['L']['xga']:.2f}). Same story, slightly different volume.</p>
+  <p>Red cards muddy this a bit. United have had two players sent off, both in defeats (Yoro after 8 minutes at Liverpool, Martínez at Chelsea), and played against ten men at Old Trafford twice. Count only the minutes before any red card and the attack gets better still ({u11['L']['xg']:.2f} xG per 90 when behind, still {nth(att11_rank)} of those sides), while the defending looks less wild ({u11['L']['xga']:.2f}). Same story, slightly different volume.</p>
 </div>
 
 <div class="sec read">

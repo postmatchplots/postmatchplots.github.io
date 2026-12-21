@@ -59,7 +59,7 @@
 <div class="sec read">
   <h2>Going behind switches something on</h2>
   <p>You'd expect any team to attack more once they're behind, with the side in front happy to sit back. On average it's barely a nudge. Across the league, teams create 1.27 xG per 90 minutes when level and 1.32 when losing, and eight of the 18 sides here actually create less once they go behind.</p>
-  <p>United jump from 1.37 to 1.76. That's the third most dangerous attack in the league when behind, behind only Fulham and Man City. They take more shots (16.5 per 90 level, 18.5 behind) and slightly better ones (0.08 xG a shot, up to 0.10). Oddly, the long-range habit doesn't change: 41% of their shots come from outside the box when level, 42% when behind.</p>
+  <p>United jump from 1.37 to 1.76. Of the 18 sides who've spent 250 minutes or more behind, only Fulham and Man City create more. (Arsenal have been even better, 2.79, but they've only been behind for 191 minutes all season.) They take more shots (16.5 per 90 level, 18.5 behind) and slightly better ones (0.08 xG a shot, up to 0.10). Oddly, the long-range habit doesn't change: 41% of their shots come from outside the box when level, 42% when behind.</p>
 </div>
 <div class="chart">
   <h3>Chances created when level and when losing</h3>
@@ -80,7 +80,7 @@
 
 <div class="sec read">
   <p class="callout">That version of United has been worth something. Of their 11 points, 5 came from games they were losing at some stage: Ipswich 5-2, Fulham 1-1, Aston Villa 4-4.</p>
-  <p>Red cards muddy this a bit. United have had two players sent off, both in defeats (Yoro after 8 minutes at Liverpool, Martínez at Chelsea), and played against ten men at Old Trafford twice. Count only the minutes before any red card and the attack gets better still (2.04 xG per 90 when behind, third in the league), while the defending looks less wild (1.53). Same story, slightly different volume.</p>
+  <p>Red cards muddy this a bit. United have had two players sent off, both in defeats (Yoro after 8 minutes at Liverpool, Martínez at Chelsea), and played against ten men at Old Trafford twice. Count only the minutes before any red card and the attack gets better still (2.04 xG per 90 when behind, still third of those sides), while the defending looks less wild (1.53). Same story, slightly different volume.</p>
 </div>
 
 <div class="sec read">
@@ -119,7 +119,7 @@
   PMP.scatter(document.getElementById('both'), {pts: B.map(r => ({n: r[0], x: r[1], y: r[2], u: U(r[0]), tip: `${r[1].toFixed(2)} xG for, ${r[2].toFixed(2)} against per 90 when losing (${r[3]} minutes)`})),
     xr: [0.5, 2.4], yr: [0.2, 2.4], xt: [0.5, 1, 1.5, 2, 2.5].filter(t => t >= 0.5 && t <= 2.4), yt: [0.5, 1, 1.5, 2, 2.5].filter(t => t >= 0.2 && t <= 2.4),
     xf: v => v.toFixed(1), yf: v => v.toFixed(1), xl: 'xG created per 90 when losing', yl: 'xG conceded per 90',
-    avg: 1.45, avgLabel: 'average losing side', xavg: 1.32, label: ["Fulham", "Coventry", "Crystal Palace", "Man City"]});
+    avg: 1.45, avgLabel: 'average losing side', xavg: 1.32, label: ["Fulham", "Man City", "Coventry", "Crystal Palace"]});
 }
 </script>
 </body>
