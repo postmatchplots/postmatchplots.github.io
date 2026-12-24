@@ -6,7 +6,14 @@
   <atom:link href="https://postmatchplots.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Football, drawn with data. One question at a time, answered with charts.</description>
   <language>en-gb</language>
-  <lastBuildDate>Mon, 21 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Are United different when they&#x27;re losing?</title>
+    <link>https://postmatchplots.github.io/united-when-losing.html</link>
+    <guid isPermaLink="true">https://postmatchplots.github.io/united-when-losing.html</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <description>United have spent 47% of their league minutes behind, more than anyone but Ipswich. Going behind lifts their attack more than most sides&#x27; (1.37 to 1.76 xG per 90) and opens them up at the back.</description>
+  </item>
   <item>
     <title>Did United deserve to lose at Arsenal?</title>
     <link>https://postmatchplots.github.io/match-arsenal-united-2026-12-20.html</link>
