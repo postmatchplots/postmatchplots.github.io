@@ -73,8 +73,10 @@ def build(match, words):
     shots = [s for s in match["shots"] if not s["og"]]
     gf = sum(1 for g in match["goals"] if g["utd"])
     ga = sum(1 for g in match["goals"] if not g["utd"])
-    xgf = sum(s["xg"] for s in shots if s["utd"])
-    xga = sum(s["xg"] for s in shots if not s["utd"])
+    # Shot xG comes to 3 decimal places, so a total can land exactly on a half (1.035). Round those up,
+    # as charts.js does, rather than letting float error decide (1.035 is stored as 1.03499...).
+    xgf = round(sum(s["xg"] for s in shots if s["utd"]), 3) + 1e-9
+    xga = round(sum(s["xg"] for s in shots if not s["utd"]), 3) + 1e-9
     sf = sum(1 for s in shots if s["utd"])
     sa = sum(1 for s in shots if not s["utd"])
     top = match.get("top", {})
