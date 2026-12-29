@@ -34,7 +34,7 @@ async def main(only=None):
     async with async_playwright() as p:
         b=await p.chromium.launch()
         for slug,f,sel,title,kick in todo:
-            w = 680 if sel in ("#bruno","#gxg","#quality","#forag","#xpts","#both","#race","#pct","#both-mb","#duels") else 1180
+            w = 680 if sel in ("#bruno","#gxg","#quality","#forag","#xpts","#both","#race","#pct","#both-mb","#duels","#score") else 1180
             pg=await b.new_page(viewport={"width":w,"height":900})
             await pg.goto("file://"+R+f); await pg.wait_for_timeout(900)
             await pg.add_style_tag(content=".grow{animation:none!important}")
