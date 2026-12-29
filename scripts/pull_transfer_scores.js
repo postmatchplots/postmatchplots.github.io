@@ -9,10 +9,14 @@
 //   PTS.scores('CB') / ('ST') / ('LB')  counts, overall top 12, shortlist top 12, United's own players
 //   PTS.teams()                         table, team shot quality for and against, United's left-side starters
 //
+// Players who started the season in another league are left out: their page shows that league's stats first (LEAGUE_NAME check).
+// PTS.scores() lists them as leftOut. Say in the post how many there were.
+//
 // Method: everyone with 450+ league minutes, percentile within his own league (ties count half), plain average = score.
 // Shortlist: 800+ minutes, 30 or younger, FotMob value 50m euros or less.
 const PTS = window.PTS = (() => {
   const UTD = 10260, LEAGUES = {47: 'premier-league', 87: 'laliga', 55: 'serie', 54: 'bundesliga', 53: 'ligue-1'};
+  const LEAGUE_NAME = {47: 'Premier League', 87: 'LaLiga', 55: 'Serie A', 54: 'Bundesliga', 53: 'Ligue 1'};
   const LEFT = [38, 59, 68, 79];
   const posOf = c => c >= 33 && c <= 37 ? 'CB' : LEFT.includes(c) ? 'LB' : c >= 100 && c !== 103 && c !== 107 ? 'ST' : null;
   const MEAS = {CB: [['g'], ['gw90'], ['db', 1], ['lb']], ST: [['nx'], ['ib'], ['q']], LB: [['g'], ['db', 1], ['cc'], ['xa']]};  // 1 = lower is better
@@ -32,7 +36,7 @@ const PTS = window.PTS = (() => {
   const info = (d, k) => d.playerInformation?.find(i => i.translationKey === k)?.value;
   const measure = (k, x) => {
     const d = D[x.ParticiantId], s = d && stats(d), m = x.MinutesPlayed;
-    if (!s?.duel_won?.[1] || !s.duel_won_percent?.[1]) return null;
+    if (!s?.duel_won?.[1] || !s.duel_won_percent?.[1] || d.statSeasons?.[0]?.tournaments?.[0]?.name !== LEAGUE_NAME[k]) return null;
     const all = Math.round(s.duel_won[1] / s.duel_won_percent[1] * 100);
     const air = s.aerials_won_percent?.[1] ? Math.round(s.aerials_won[1] / s.aerials_won_percent[1] * 100) : 0;
     const gw = s.duel_won[1] - (s.aerials_won?.[1] || 0), gn = all - air;   // ground duels = all duels minus aerials
@@ -77,14 +81,15 @@ const PTS = window.PTS = (() => {
       return {left: fixtures.filter(f => !G[f.id]).length};
     },
     scores(p) {
-      const pool = Object.entries(B).flatMap(([k, b]) => b.filter(x => x.MinutesPlayed >= 450 && posOf(x.Positions?.[0]) === p).map(x => measure(+k, x))).filter(Boolean);
+      const group = Object.entries(B).flatMap(([k, b]) => b.filter(x => x.MinutesPlayed >= 450 && posOf(x.Positions?.[0]) === p).map(x => [x, measure(+k, x)]));
+      const pool = group.map(g => g[1]).filter(Boolean), leftOut = group.filter(g => !g[1]).map(([x]) => `${x.ParticipantName} (${x.TeamName}, ${x.MinutesPlayed} mins)`);
       pool.forEach(o => score(o, pool, p));
       pool.sort((a, b) => b.score - a.score).forEach((o, i) => { o.rank = i + 1; });
       const cut = pool.filter(o => o.m >= 800 && o.age <= 30 && o.value > 0 && o.value <= 50);
       const own = B[47].filter(x => x.TeamId === UTD && OWN[p].test(x.ParticipantName)).map(x => pool.find(o => o.id === x.ParticiantId) || measure(47, x)).filter(Boolean)
         .map(o => o.rank ? o : {...score(o, pool, p), rank: 'not in the group: shows where he would rank'});
       const per = {}; pool.forEach(o => { per[o.k] = (per[o.k] || 0) + 1; });
-      return JSON.stringify({position: p, scored: pool.length, perLeague: per, shortlisted: cut.length, top: pool.slice(0, 12).map(tidy), shortlist: cut.slice(0, 12).map(tidy), united: own.map(tidy)});
+      return JSON.stringify({position: p, scored: pool.length, leftOut, perLeague: per, shortlisted: cut.length, top: pool.slice(0, 12).map(tidy), shortlist: cut.slice(0, 12).map(tidy), united: own.map(tidy)});
     },
     async teams() {
       const T = {};
