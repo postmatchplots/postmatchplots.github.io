@@ -3,7 +3,7 @@
 // Run in a browser tab on fotmob.com. Returns JSON strings: keep them OUTSIDE this repo, raw data never goes on the site.
 //
 // It fetches about 750 pages, so it runs in stages. Paste the whole file once, then:
-//   await PTS.boards()                  who played, per league
+//   await PTS.boards()                  who played, per league (stops if any game is in play)
 //   await PTS.players()                 repeat until it returns left: 0 (each call works for about 25 seconds)
 //   await PTS.matches()                 repeat until it returns left: 0 (every finished PL match, for the team charts)
 //   PTS.scores('CB') / ('ST') / ('LB')  counts, overall top 12, shortlist top 12, United's own players
@@ -62,7 +62,14 @@ const PTS = window.PTS = (() => {
         const u = p.stats.players.find(x => /mins_played/.test(x.fetchAllUrl || '')).fetchAllUrl;
         B[id] = (await fetch(u).then(r => r.json())).TopLists[0].StatList;
       }
-      fixtures = (await page('https://www.fotmob.com/en-GB/leagues/47/fixtures/premier-league')).fixtures.allMatches.filter(x => x.status.finished);
+      const all = [];
+      for (const [id, slug] of Object.entries(LEAGUES)) {
+        const f = (await page(`https://www.fotmob.com/en-GB/leagues/${id}/fixtures/${slug}`)).fixtures.allMatches;
+        all.push(...f.filter(x => x.status.started && !x.status.finished && !x.status.cancelled).map(x => `${x.home.name} v ${x.away.name}`));
+        if (+id === 47) fixtures = f.filter(x => x.status.finished);
+      }
+      // player stats move during a match but minutes don't, so per-90 numbers are wrong until it ends
+      if (all.length) throw new Error('Games in play, run again when they finish: ' + all.join(', '));
       return {players: wanted().length, finishedPLmatches: fixtures.length, lastMatch: fixtures.map(f => f.status.utcTime).sort().at(-1)};
     },
     async players() {
