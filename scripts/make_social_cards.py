@@ -28,7 +28,8 @@ cards=[("home","index.html","#quality","Football, drawn with data.","One questio
 ("match-arsenal-united-2026-12-20","match-arsenal-united-2026-12-20.html","#race","Did United deserve to lose at Arsenal?","Match in one chart: Arsenal 3-2 United"),
 ("match-nottingham-forest-united-2026-12-27","match-nottingham-forest-united-2026-12-27.html","#race","Did United deserve to beat Forest?","Match in one chart: United 2-0 Forest"),
 ("who-should-united-sign","who-should-united-sign.html","#cbs","Who should United sign to stay up?","PL centre-backs: duels won in the air and on the ground"),
-("which-striker-should-united-sign","which-striker-should-united-sign.html","#nines","Which striker should United sign?","PL strikers: shots in the box and xG per 90")]
+("which-striker-should-united-sign","which-striker-should-united-sign.html","#nines","Which striker should United sign?","PL strikers: shots in the box and xG per 90"),
+("should-united-sign-a-left-back","should-united-sign-a-left-back.html","#lbs","Should United sign a left-back?","PL left-backs: ground duels won and expected assists")]
 async def main(only=None):
     todo=[c for c in cards if not only or c[0] in only]
     async with async_playwright() as p:
