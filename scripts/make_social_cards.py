@@ -27,13 +27,13 @@ cards=[("home","index.html","#quality","Football, drawn with data.","One questio
 ("match-crystal-palace-united-2026-12-13","match-crystal-palace-united-2026-12-13.html","#race","How did United lose to the bottom side?","Match in one chart: Palace 2-1 United"),
 ("match-arsenal-united-2026-12-20","match-arsenal-united-2026-12-20.html","#race","Did United deserve to lose at Arsenal?","Match in one chart: Arsenal 3-2 United"),
 ("match-nottingham-forest-united-2026-12-27","match-nottingham-forest-united-2026-12-27.html","#race","Did United deserve to beat Forest?","Match in one chart: United 2-0 Forest"),
-("who-should-united-sign","who-should-united-sign.html","#cbs","Who should United sign to stay up?","PL centre-backs: duels won in the air and on the ground")]
+("who-should-united-sign","who-should-united-sign.html","#score","Who should United sign to stay up?","Centre-back scores out of 100, top five leagues")]
 async def main(only=None):
     todo=[c for c in cards if not only or c[0] in only]
     async with async_playwright() as p:
         b=await p.chromium.launch()
         for slug,f,sel,title,kick in todo:
-            w = 680 if sel in ("#bruno","#gxg","#quality","#forag","#xpts","#both","#race","#pct","#both-mb","#duels") else 1180
+            w = 680 if sel in ("#bruno","#gxg","#quality","#forag","#xpts","#both","#race","#pct","#both-mb","#duels","#score") else 1180
             pg=await b.new_page(viewport={"width":w,"height":900})
             await pg.goto("file://"+R+f); await pg.wait_for_timeout(900)
             await pg.add_style_tag(content=".grow{animation:none!important}")
