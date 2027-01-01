@@ -7,7 +7,8 @@ A static site on GitHub Pages: plain HTML, CSS, a small charts script and self-h
 ## What's here
 
 **Pages**
-- `index.html`: the homepage. The post list between `<!-- posts:start -->` and `<!-- posts:end -->` is filled in automatically.
+- `index.html`: the homepage. The parts between `<!-- name:start -->` and `<!-- name:end -->` markers (lead post, latest posts, match tiles, topics, guides) are filled in automatically.
+- `matches.html`, `posts.html`: every match as a scoreboard tile, and every post with topic filters and search. Filled in automatically too.
 - `united-*.html`, `bruno-fernandes-decline.html`: the "United at 11 games" series. New posts are more HTML files alongside them.
 - `404.html`: the "page not found" page.
 
@@ -21,9 +22,10 @@ A static site on GitHub Pages: plain HTML, CSS, a small charts script and self-h
 **Generated automatically (don't edit by hand)**
 - `feed.xml`: the RSS feed.
 - `sitemap.xml`: the page list for search engines.
-- The homepage post list.
+- The homepage, `matches.html` and `posts.html`.
+- The menu on every page, and the links onwards at the bottom of every post.
 
-`scripts/update_site.py` rebuilds all three on every push, run by `.github/workflows/update-site.yml`. It reads each post's `<head>` tags, so those tags are what matter.
+`scripts/update_site.py` rebuilds all of these on every push, run by `.github/workflows/update-site.yml`. It reads each post's `<head>` tags, so those tags are what matter.
 
 **Leave alone**
 - `google521f82c2bf5ada73.html`: Google Search Console verification. Delete it and Search Console stops working.
@@ -42,6 +44,7 @@ A static site on GitHub Pages: plain HTML, CSS, a small charts script and self-h
    - `og:title` and `og:description`
    - `article:published_time`, the date, like `2026-12-02`
    - `pmp:summary`, the one-line answer shown on the homepage
+   - `pmp:topic`, which filter it sits under: `players`, `transfers`, `united`, `league`, `chart-crimes` or `matches`. Leave it out for match posts, transfer posts and chart crimes, which sort themselves
    - `pmp:series` and `pmp:part` if it's part of a series (delete both if not)
    - the canonical link, `og:url`, `og:image` and the structured-data block, all pointing at the new file name
 4. Add a line for the page to the list at the top of `scripts/make_social_cards.py`, run it, and check the new image in `social/`.
@@ -55,7 +58,7 @@ An xG race, a shot map and a player chart for United's latest league game, built
 2. Paste the address into `URL` at the top of `scripts/pull_match.js`, run the script in the browser console on any fotmob.com page, and save what it returns as a `.json` file **outside this repo** (raw data never goes on the site).
 3. Write a short words file next to it (title as a question, one-line summary, description, the answer up front, a paragraph for each chart, "The answer"). The format is at the top of `scripts/build_match_post.py`.
 4. Run `python scripts/build_match_post.py match.json words.json`. It writes the page, adds and makes the share image, and prints checks (score, xG and shot counts against FotMob's own numbers). Fix anything it flags.
-5. Open the page to check it, then push. The posts group on the homepage as "Match in one chart", newest first.
+5. Open the page to check it, then push. The match gets its own tile on `matches.html` and the homepage, drawn from the page's score line and xG race.
 
 The player chart depends on the result. After a win or draw it's the star performer: United's highest-rated outfielder by FotMob match rating (60+ minutes). After a defeat, "best player in a beaten side" says little, so it's the player whose numbers strayed furthest from his own average, either way (60+ minutes in the game and 900+ league minutes this season, so his own average rests on a proper run of games). The heading says which: "Star performer", "Off his usual game" or "Better than his usual". The build script prints every candidate's swing so you can sanity-check the pick.
 
