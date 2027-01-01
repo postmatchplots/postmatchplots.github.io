@@ -54,6 +54,7 @@ def page(fname, title, kicker, h1, stand, figs, body, script, desc):
 <meta property="article:published_time" content="2026-11-25">
 <meta name="pmp:series" content="United at 11 games">
 <meta name="pmp:part" content="{i+1}">
+<meta name="pmp:topic" content="{'players' if fname.startswith('bruno') else 'united'}">
 <meta name="pmp:summary" content="{html.escape(SUMMARY[fname])}">
 <meta property="og:site_name" content="Post-Match Plots">
 <meta property="og:title" content="{html.escape(h1)}">

@@ -191,6 +191,7 @@ def main():
 <link rel="alternate" type="application/rss+xml" title="Post-Match Plots" href="feed.xml">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="{date}">
+<meta name="pmp:topic" content="league">
 <meta name="pmp:summary" content="{html.escape(summary)}">
 <meta property="og:site_name" content="Post-Match Plots">
 <meta property="og:title" content="{title}">
